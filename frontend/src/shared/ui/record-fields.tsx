@@ -1,10 +1,10 @@
 import type { ComponentProps, ReactNode } from 'react'
 
-const control = 'w-full rounded-md border bg-background px-3 py-2'
+const control = 'min-h-11 w-full min-w-0 rounded-md border border-input bg-field px-3 py-2'
 
 export function Field({ label, ...props }: ComponentProps<'input'> & { label: string }) {
   return (
-    <label className='grid gap-1 text-sm font-medium'>
+    <label className='grid min-w-0 gap-1.5 text-sm font-medium'>
       {label}
       <input className={control} {...props} />
     </label>
@@ -13,7 +13,7 @@ export function Field({ label, ...props }: ComponentProps<'input'> & { label: st
 
 export function TextField({ label, name, value }: { label: string; name: string; value?: string }) {
   return (
-    <label className='grid gap-1 text-sm font-medium'>
+    <label className='grid min-w-0 gap-1.5 text-sm font-medium'>
       {label}
       <textarea className={control} rows={3} name={name} defaultValue={value} />
     </label>
@@ -27,7 +27,7 @@ export function SelectField({
   ...props
 }: ComponentProps<'select'> & { label: string; options: Record<string, string>; children?: ReactNode }) {
   return (
-    <label className='grid gap-1 text-sm font-medium'>
+    <label className='grid min-w-0 gap-1.5 text-sm font-medium'>
       {label}
       <select className={control} {...props}>
         {children}

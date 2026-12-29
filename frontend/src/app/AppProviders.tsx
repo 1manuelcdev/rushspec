@@ -37,7 +37,7 @@ export function AppProviders({ children }: PropsWithChildren) {
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
           {children}
-          <Toaster />
+          <Toaster theme='dark' />
         </BrowserRouter>
       </QueryClientProvider>
     </AuthContext.Provider>

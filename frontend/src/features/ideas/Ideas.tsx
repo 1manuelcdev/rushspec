@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Lightbulb, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
@@ -6,6 +7,7 @@ import { toast } from 'sonner'
 import { api } from '@/shared/api/api'
 import { errorMessage, textValue } from '@/shared/lib/record-form'
 import { Button } from '@/shared/ui/button'
+import { CollectionEmpty, CollectionList, CollectionRow } from '@/shared/ui/collection'
 import { Field, RecordDates, RecordError, SelectField, TextField } from '@/shared/ui/record-fields'
 
 import { type Idea, ideaStatuses, openIdeaStatuses, useIdea } from './api'
@@ -30,12 +32,17 @@ export function IdeasPage() {
   return (
     <section className='grid gap-5'>
       <header className='flex items-center justify-between gap-3'>
-        <h1 className='text-3xl font-semibold'>Ideias</h1>
-        <Button asChild>
-          <Link to='/ideias/nova'>Nova ideia</Link>
+        <h1 className='font-heading text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] md:text-4xl'>
+          Ideias
+        </h1>
+        <Button asChild className='min-h-11 px-3'>
+          <Link to='/ideias/nova'>
+            <Plus aria-hidden='true' size={17} />
+            Nova ideia
+          </Link>
         </Button>
       </header>
-      <div className='grid gap-3 sm:grid-cols-3'>
+      <div className='grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]'>
         <Field
           label='Buscar ideias'
           type='search'
@@ -54,21 +61,21 @@ export function IdeasPage() {
       </div>
       {ideas.isPending && <p role='status'>Carregando ideias…</p>}
       {ideas.isError && <RecordError>Não foi possível carregar as ideias.</RecordError>}
-      {ideas.data?.length === 0 && <p>Nenhuma ideia encontrada.</p>}
+      {ideas.data?.length === 0 && (
+        <CollectionEmpty icon={Lightbulb}>Nenhuma ideia encontrada.</CollectionEmpty>
+      )}
       {Boolean(ideas.data?.length) && (
-        <ul className='divide-y rounded-lg border'>
+        <CollectionList>
           {ideas.data?.map((idea) => (
-            <li key={idea.id}>
-              <Link
-                className='flex flex-wrap items-center justify-between gap-2 p-4 hover:bg-muted'
-                to={`/ideias/${idea.id}`}
-              >
-                <span className='font-medium'>{idea.title}</span>
-                <span className='text-sm text-muted-foreground'>{ideaStatuses[idea.status]}</span>
-              </Link>
-            </li>
+            <CollectionRow
+              key={idea.id}
+              icon={Lightbulb}
+              to={`/ideias/${idea.id}`}
+              title={idea.title}
+              status={ideaStatuses[idea.status]}
+            />
           ))}
-        </ul>
+        </CollectionList>
       )}
     </section>
   )
@@ -105,7 +112,9 @@ function IdeaForm({ idea }: { idea?: Idea }) {
   })
   return (
     <section className='grid max-w-2xl gap-5'>
-      <h1 className='text-3xl font-semibold'>{idea ? 'Editar ideia' : 'Nova ideia'}</h1>
+      <h1 className='font-heading text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] md:text-4xl'>
+        {idea ? 'Editar ideia' : 'Nova ideia'}
+      </h1>
       <form
         className='grid gap-4'
         onSubmit={(event) => {
@@ -186,10 +195,12 @@ export function IdeaPage({ editing = false }: { editing?: boolean }) {
         Todas as ideias
       </Link>
       <header className='grid gap-2'>
-        <h1 className='text-3xl font-semibold'>{idea.title}</h1>
+        <h1 className='font-heading text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] md:text-4xl'>
+          {idea.title}
+        </h1>
         <p className='text-muted-foreground'>{ideaStatuses[idea.status]}</p>
       </header>
-      <dl className='grid gap-4 rounded-lg border p-4'>
+      <dl className='grid gap-4 rounded-lg border bg-card p-4 [overflow-wrap:anywhere] md:p-6'>
         {Object.entries(ideaTextFields).map(([name, label]) => (
           <div key={name}>
             <dt className='font-medium'>{label}</dt>
