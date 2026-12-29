@@ -16,4 +16,4 @@ O [plano do MVP](../FIRST-PLAN.md) define a sequência de entregas. A [especific
 | 03 | Módulos, requisitos e critérios de aceitação | A planejar |
 | 04 | Documentação | A planejar |
 | 05 | Exportação | A planejar |
-| 06 | Dashboard, configurações e entrega | A planejar |
+| 06 | Dashboard e entrega | A planejar |

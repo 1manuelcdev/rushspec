@@ -24,7 +24,7 @@ def create_project(
         unicodedata.normalize("NFKD", payload.name).encode("ascii", "ignore").decode()
     )
     base = re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")[:200].rstrip("-")
-    base = base or "projeto"
+    base = base or "project"
     values = project_values(payload)
     for number in count(1):
         slug = base if number == 1 else f"{base}-{number}"
@@ -42,4 +42,4 @@ def create_project(
         )
         if project is not None:
             return project
-    raise AssertionError("Não foi possível gerar o slug.")
+    raise AssertionError("Could not generate a project slug.")

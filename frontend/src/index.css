@@ -19,36 +19,43 @@
   --color-card-foreground: var(--foreground);
   --color-popover: var(--card);
   --color-popover-foreground: var(--foreground);
-  --color-primary: var(--foreground);
-  --color-primary-foreground: var(--background);
-  --color-secondary: var(--muted);
-  --color-secondary-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-border: var(--primary-border);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--muted);
   --color-accent-foreground: var(--foreground);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
-  --color-input: var(--border);
-  --color-field: var(--card);
+  --color-input: var(--input);
+  --color-field: var(--background);
+  --color-sidebar: var(--sidebar);
+  --color-selected: var(--selected);
   --color-ring: var(--ring);
 }
 
 :root {
-  color-scheme: light;
-  --radius: 0.625rem;
-  --background: light-dark(#fff, #171717);
-  --foreground: light-dark(#171717, #fafafa);
-  --card: light-dark(#fff, #212121);
-  --muted: light-dark(#f5f5f5, #262626);
-  --muted-foreground: light-dark(#525252, #bfbfbf);
-  --border: light-dark(#dedede, #404040);
-  --ring: light-dark(#737373, #a3a3a3);
-  --destructive: light-dark(#b91c1c, #f87171);
-}
-
-.dark {
   color-scheme: dark;
+  --radius: 0.5rem;
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --card: #111111;
+  --sidebar: #0d0d0d;
+  --muted: #242424;
+  --muted-foreground: #aaaaaa;
+  --border: #292929;
+  --input: #5e5e5e;
+  --primary: #ff7538;
+  --primary-foreground: #111111;
+  --primary-border: color-mix(in srgb, var(--primary) 35%, var(--border));
+  --secondary: #a8d8ff;
+  --secondary-foreground: #101a24;
+  --selected: color-mix(in srgb, var(--primary) 12%, var(--card));
+  --ring: var(--primary);
+  --destructive: #fca5a5;
 }
 
 @layer base {
@@ -56,7 +63,82 @@
     @apply border-border outline-ring/50;
   }
 
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
   body {
     @apply bg-background font-sans text-foreground;
+  }
+}
+
+@layer components {
+  .app-card {
+    @apply rounded-xl border bg-card;
+    box-shadow: inset 0 1px rgb(255 255 255 / 0.04);
+  }
+
+  .app-card[data-featured] {
+    @apply border-primary-border;
+    background: color-mix(in srgb, var(--primary) 7%, var(--card));
+  }
+
+  .app-field {
+    @apply min-h-12 w-full min-w-0 rounded-lg border border-input bg-field px-3 py-2 text-base text-foreground;
+  }
+
+  .app-field:hover:not(:disabled) {
+    border-color: var(--muted-foreground);
+  }
+
+  .app-field:focus-visible {
+    border-color: var(--primary);
+  }
+
+  .app-field:disabled {
+    opacity: 0.55;
+  }
+
+  .field-icon {
+    @apply pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground;
+  }
+
+  .text-link {
+    @apply text-secondary underline decoration-secondary/45 underline-offset-4 hover:decoration-current;
+  }
+
+  .workspace-wrap {
+    width: min(100%, 78rem);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3.8vw, 3.5rem);
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 60;
+    inset: 0.5rem auto auto 0.5rem;
+    transform: translateY(calc(-100% - 1rem));
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    padding: 0.75rem 1rem;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .login-panel {
+      animation: login-enter 200ms ease-out;
+    }
+  }
+}
+
+@keyframes login-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
 }

@@ -1,4 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { FolderKanban, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
@@ -6,34 +7,40 @@ import { toast } from 'sonner'
 import { useIdea } from '@/features/ideas/api'
 import { api } from '@/shared/api/api'
 import { errorMessage, textValue } from '@/shared/lib/record-form'
+import { BackLink } from '@/shared/ui/back-link'
 import { Button } from '@/shared/ui/button'
+import { CollectionEmpty, CollectionList, CollectionRow } from '@/shared/ui/collection'
 import { Field, RecordDates, RecordError, SelectField, TextField } from '@/shared/ui/record-fields'
 
-import { type Project, type ProjectFields, projectStatuses, projectTypes, useProject } from './api'
+import {
+  type Project,
+  type ProjectFields,
+  projectStatuses,
+  projectTypes,
+  useProject,
+  useProjects,
+} from './api'
 
 export function ProjectsPage() {
   const [q, setSearch] = useState('')
   const [status, setStatus] = useState('')
   const [type, setType] = useState('')
-  const projects = useQuery({
-    queryKey: ['projects', 'list', q, status, type],
-    queryFn: async () =>
-      (
-        await api.get<Project[]>('/projects', {
-          params: { q, status: status || undefined, type: type || undefined },
-        })
-      ).data,
-  })
+  const projects = useProjects(q, status, type)
 
   return (
     <section className='grid gap-5'>
       <header className='flex items-center justify-between gap-3'>
-        <h1 className='text-3xl font-semibold'>Projetos</h1>
-        <Button asChild>
-          <Link to='/projetos/novo'>Novo projeto</Link>
+        <h1 className='font-heading text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] md:text-4xl'>
+          Projetos
+        </h1>
+        <Button asChild className='min-h-11 px-3'>
+          <Link to='/projects/new'>
+            <Plus aria-hidden='true' size={17} />
+            Novo projeto
+          </Link>
         </Button>
       </header>
-      <div className='grid gap-3 sm:grid-cols-3'>
+      <div className='grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]'>
         <Field
           label='Buscar projetos'
           type='search'
@@ -59,23 +66,22 @@ export function ProjectsPage() {
       </div>
       {projects.isPending && <p role='status'>Carregando projetos…</p>}
       {projects.isError && <RecordError>Não foi possível carregar os projetos.</RecordError>}
-      {projects.data?.length === 0 && <p>Nenhum projeto encontrado.</p>}
+      {projects.data?.length === 0 && (
+        <CollectionEmpty icon={FolderKanban}>Nenhum projeto encontrado.</CollectionEmpty>
+      )}
       {Boolean(projects.data?.length) && (
-        <ul className='divide-y rounded-lg border'>
+        <CollectionList>
           {projects.data?.map((project) => (
-            <li key={project.slug}>
-              <Link
-                className='flex flex-wrap items-center justify-between gap-2 p-4 hover:bg-muted'
-                to={`/projetos/${project.slug}`}
-              >
-                <span className='font-medium'>{project.name}</span>
-                <span className='text-sm text-muted-foreground'>
-                  {projectTypes[project.type]} · {projectStatuses[project.status]}
-                </span>
-              </Link>
-            </li>
+            <CollectionRow
+              key={project.slug}
+              icon={FolderKanban}
+              to={`/projects/${project.slug}/overview`}
+              title={project.name}
+              status={projectStatuses[project.status]}
+              subtitle={projectTypes[project.type]}
+            />
           ))}
-        </ul>
+        </CollectionList>
       )}
     </section>
   )
@@ -125,14 +131,25 @@ function ProjectForm({
       await cache.invalidateQueries({ queryKey: ['projects'] })
       if (origin) await cache.invalidateQueries({ queryKey: ['ideas'] })
       toast.success(origin ? 'Ideia convertida em projeto.' : 'Projeto salvo.')
-      navigate(`/projetos/${saved.slug}`)
+      navigate(`/projects/${saved.slug}/overview`)
     },
   })
-  const back = project ? `/projetos/${project.slug}` : origin ? `/ideias/${origin.id}` : '/projetos'
+  const backTo = project
+    ? `/projects/${project.slug}/overview`
+    : origin
+      ? `/ideas/${origin.id}`
+      : '/projects'
 
   return (
     <section className='grid max-w-2xl gap-5'>
-      <h1 className='text-3xl font-semibold'>
+      <BackLink to={backTo}>
+        {project
+          ? 'Voltar para o projeto'
+          : origin
+            ? 'Voltar para a ideia'
+            : 'Voltar para projetos'}
+      </BackLink>
+      <h1 className='font-heading text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] md:text-4xl'>
         {project ? 'Editar projeto' : origin ? 'Converter em projeto' : 'Novo projeto'}
       </h1>
       <form
@@ -211,9 +228,6 @@ function ProjectForm({
           <Button type='submit' disabled={save.isPending}>
             {origin ? 'Converter' : 'Salvar projeto'}
           </Button>
-          <Button variant='outline' asChild>
-            <Link to={back}>Cancelar</Link>
-          </Button>
         </div>
       </form>
     </section>
@@ -234,9 +248,7 @@ export function ConvertIdeaPage() {
     return (
       <RecordError>
         Esta ideia não está disponível para conversão.{' '}
-        <Link className='underline' to={`/ideias/${id}`}>
-          Abrir ideia
-        </Link>
+        <BackLink to={`/ideas/${id}`}>Voltar para a ideia</BackLink>
       </RecordError>
     )
   }
@@ -255,7 +267,7 @@ export function ProjectPage({ editing = false }: { editing?: boolean }) {
       void cache.invalidateQueries({ queryKey: ['projects', 'list'] })
       void cache.invalidateQueries({ queryKey: ['ideas'] })
       toast.success('Projeto excluído.')
-      navigate('/projetos')
+      navigate('/projects')
     },
   })
   if (result.isPending) return <p role='status'>Carregando projeto…</p>
@@ -269,16 +281,16 @@ export function ProjectPage({ editing = false }: { editing?: boolean }) {
   if (editing) return <ProjectForm key={slug} project={project} />
   return (
     <section className='grid max-w-3xl gap-5'>
-      <Link className='text-sm underline' to='/projetos'>
-        Todos os projetos
-      </Link>
+      <BackLink to='/projects'>Voltar para projetos</BackLink>
       <header className='grid gap-2'>
-        <h1 className='text-3xl font-semibold'>{project.name}</h1>
+        <h1 className='font-heading text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] md:text-4xl'>
+          {project.name}
+        </h1>
         <p className='text-muted-foreground'>
           {projectTypes[project.type]} · {projectStatuses[project.status]}
         </p>
       </header>
-      <dl className='grid gap-4 rounded-lg border p-4'>
+      <dl className='app-card grid gap-4 p-4 [overflow-wrap:anywhere] md:p-6'>
         {Object.entries(projectTextFields).map(([name, label]) => (
           <div key={name}>
             <dt className='font-medium'>{label}</dt>
@@ -303,7 +315,7 @@ export function ProjectPage({ editing = false }: { editing?: boolean }) {
           <dt className='font-medium'>Repositório</dt>
           <dd className='break-all'>
             {project.repository_url ? (
-              <a className='underline' href={project.repository_url}>
+              <a className='text-link' href={project.repository_url}>
                 {project.repository_url}
               </a>
             ) : (
@@ -315,7 +327,7 @@ export function ProjectPage({ editing = false }: { editing?: boolean }) {
           <div>
             <dt className='font-medium'>Origem</dt>
             <dd>
-              <Link className='underline' to={`/ideias/${project.idea_id}`}>
+              <Link className='text-link' to={`/ideas/${project.idea_id}`}>
                 Abrir ideia original
               </Link>
             </dd>
@@ -330,7 +342,7 @@ export function ProjectPage({ editing = false }: { editing?: boolean }) {
       )}
       <div className='flex flex-wrap gap-2'>
         <Button asChild>
-          <Link to={`/projetos/${slug}/editar`}>Editar projeto</Link>
+          <Link to={`/projects/${slug}/edit`}>Editar projeto</Link>
         </Button>
         <Button
           variant='destructive'

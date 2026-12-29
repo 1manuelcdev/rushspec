@@ -21,7 +21,7 @@ O cliente HTTP da fase 01 envia o cabeçalho CSRF nos fluxos de autenticação. 
 | Conversão | Abrir o formulário de projeto a partir de uma ideia, preencher nome e descrição e permitir ajustes antes de confirmar. Preservar a ideia e permitir navegar para o projeto criado. |
 | Navegação | Usar Projetos como entrada do workspace e manter Ideias e Sair acessíveis. Mostrar a origem na visão geral do projeto quando houver vínculo. |
 
-O [plano de implementação do MVP](../../FIRST-PLAN.md) coloca o dashboard completo e as configurações na fase 06. Módulos, requisitos, documentação e exportação seguem nas fases 03 a 05.
+O [plano de implementação do MVP](../../FIRST-PLAN.md) coloca o dashboard completo na fase 06. Módulos, requisitos, documentação e exportação seguem nas fases 03 a 05.
 
 ## Dados e comportamento
 
@@ -68,3 +68,9 @@ Organizar os routers do FastAPI por domínio e as telas por funcionalidade. Usar
 ## Aprovação
 
 Foram aprovados os campos obrigatórios acima, a conversão de qualquer ideia aberta, as regras de exclusão e Projetos como entrada do workspace. O dashboard completo segue na fase 06.
+
+## Refinamento de interface
+
+O workspace usa tema escuro fixo. Projetos, Ideias e a conta ficam na barra lateral no desktop e em uma barra inferior no celular. A barra mostra Início, Ideias e Projetos, identifica a área atual e reúne a conta e a ação de sair em Mais.
+
+A Visão geral é a entrada após o login. Ela apresenta Ideias antes de Projetos, com contagens de registros não arquivados, situação e os três registros mais recentes de cada área. A barra lateral segue a mesma ordem. Detalhes e formulários usam um botão de voltar acima do título, com o destino no rótulo.

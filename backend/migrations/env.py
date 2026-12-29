@@ -6,10 +6,10 @@ from sqlalchemy.pool import NullPool
 
 from app.db.base import Base
 from app.db.session import database_url
-from app.modules.auth import models as auth_models  # Registers auth tables.
-from app.modules.ideas import models as idea_models  # Registers idea tables.
-from app.modules.projects import models as project_models  # Registers project tables.
-from app.modules.users import models as user_models  # Registers user tables.
+from app.modules.auth import models as auth_models  # Registra as tabelas de autenticação.
+from app.modules.ideas import models as idea_models  # Registra as tabelas de ideias.
+from app.modules.projects import models as project_models  # Registra as tabelas de projetos.
+from app.modules.users import models as user_models  # Registra as tabelas de usuários.
 
 config = context.config
 

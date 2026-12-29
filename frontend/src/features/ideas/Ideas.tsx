@@ -1,14 +1,17 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { Lightbulb, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 
 import { api } from '@/shared/api/api'
 import { errorMessage, textValue } from '@/shared/lib/record-form'
+import { BackLink } from '@/shared/ui/back-link'
 import { Button } from '@/shared/ui/button'
+import { CollectionEmpty, CollectionList, CollectionRow } from '@/shared/ui/collection'
 import { Field, RecordDates, RecordError, SelectField, TextField } from '@/shared/ui/record-fields'
 
-import { type Idea, ideaStatuses, openIdeaStatuses, useIdea } from './api'
+import { type Idea, ideaStatuses, openIdeaStatuses, useIdea, useIdeas } from './api'
 
 const ideaTextFields = {
   description: 'Descrição',
@@ -21,21 +24,22 @@ export function IdeasPage() {
   const [q, setSearch] = useState('')
   const [status, setStatus] = useState('')
   const [tag, setTag] = useState('')
-  const ideas = useQuery({
-    queryKey: ['ideas', 'list', q, status, tag],
-    queryFn: async () =>
-      (await api.get<Idea[]>('/ideas', { params: { q, status: status || undefined, tag } })).data,
-  })
+  const ideas = useIdeas(q, status, tag)
 
   return (
     <section className='grid gap-5'>
       <header className='flex items-center justify-between gap-3'>
-        <h1 className='text-3xl font-semibold'>Ideias</h1>
-        <Button asChild>
-          <Link to='/ideias/nova'>Nova ideia</Link>
+        <h1 className='font-heading text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] md:text-4xl'>
+          Ideias
+        </h1>
+        <Button asChild className='min-h-11 px-3'>
+          <Link to='/ideas/new'>
+            <Plus aria-hidden='true' size={17} />
+            Nova ideia
+          </Link>
         </Button>
       </header>
-      <div className='grid gap-3 sm:grid-cols-3'>
+      <div className='grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]'>
         <Field
           label='Buscar ideias'
           type='search'
@@ -54,21 +58,21 @@ export function IdeasPage() {
       </div>
       {ideas.isPending && <p role='status'>Carregando ideias…</p>}
       {ideas.isError && <RecordError>Não foi possível carregar as ideias.</RecordError>}
-      {ideas.data?.length === 0 && <p>Nenhuma ideia encontrada.</p>}
+      {ideas.data?.length === 0 && (
+        <CollectionEmpty icon={Lightbulb}>Nenhuma ideia encontrada.</CollectionEmpty>
+      )}
       {Boolean(ideas.data?.length) && (
-        <ul className='divide-y rounded-lg border'>
+        <CollectionList>
           {ideas.data?.map((idea) => (
-            <li key={idea.id}>
-              <Link
-                className='flex flex-wrap items-center justify-between gap-2 p-4 hover:bg-muted'
-                to={`/ideias/${idea.id}`}
-              >
-                <span className='font-medium'>{idea.title}</span>
-                <span className='text-sm text-muted-foreground'>{ideaStatuses[idea.status]}</span>
-              </Link>
-            </li>
+            <CollectionRow
+              key={idea.id}
+              icon={Lightbulb}
+              to={`/ideas/${idea.id}`}
+              title={idea.title}
+              status={ideaStatuses[idea.status]}
+            />
           ))}
-        </ul>
+        </CollectionList>
       )}
     </section>
   )
@@ -100,12 +104,17 @@ function IdeaForm({ idea }: { idea?: Idea }) {
     onSuccess: async (saved) => {
       await cache.invalidateQueries({ queryKey: ['ideas'] })
       toast.success('Ideia salva.')
-      navigate(`/ideias/${saved.id}`)
+      navigate(`/ideas/${saved.id}`)
     },
   })
   return (
     <section className='grid max-w-2xl gap-5'>
-      <h1 className='text-3xl font-semibold'>{idea ? 'Editar ideia' : 'Nova ideia'}</h1>
+      <BackLink to={idea ? `/ideas/${idea.id}` : '/ideas'}>
+        {idea ? 'Voltar para a ideia' : 'Voltar para ideias'}
+      </BackLink>
+      <h1 className='font-heading text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] md:text-4xl'>
+        {idea ? 'Editar ideia' : 'Nova ideia'}
+      </h1>
       <form
         className='grid gap-4'
         onSubmit={(event) => {
@@ -144,9 +153,6 @@ function IdeaForm({ idea }: { idea?: Idea }) {
           <Button type='submit' disabled={save.isPending}>
             Salvar ideia
           </Button>
-          <Button variant='outline' asChild>
-            <Link to={idea ? `/ideias/${idea.id}` : '/ideias'}>Cancelar</Link>
-          </Button>
         </div>
       </form>
     </section>
@@ -168,7 +174,7 @@ export function IdeaPage({ editing = false }: { editing?: boolean }) {
       cache.removeQueries({ queryKey: ['ideas', 'detail', id] })
       void cache.invalidateQueries({ queryKey: ['ideas', 'list'] })
       toast.success('Ideia excluída.')
-      navigate('/ideias')
+      navigate('/ideas')
     },
   })
   if (result.isPending) return <p role='status'>Carregando ideia…</p>
@@ -182,14 +188,14 @@ export function IdeaPage({ editing = false }: { editing?: boolean }) {
 
   return (
     <section className='grid max-w-3xl gap-5'>
-      <Link className='text-sm underline' to='/ideias'>
-        Todas as ideias
-      </Link>
+      <BackLink to='/ideas'>Voltar para ideias</BackLink>
       <header className='grid gap-2'>
-        <h1 className='text-3xl font-semibold'>{idea.title}</h1>
+        <h1 className='font-heading text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] md:text-4xl'>
+          {idea.title}
+        </h1>
         <p className='text-muted-foreground'>{ideaStatuses[idea.status]}</p>
       </header>
-      <dl className='grid gap-4 rounded-lg border p-4'>
+      <dl className='app-card grid gap-4 p-4 [overflow-wrap:anywhere] md:p-6'>
         {Object.entries(ideaTextFields).map(([name, label]) => (
           <div key={name}>
             <dt className='font-medium'>{label}</dt>
@@ -205,7 +211,7 @@ export function IdeaPage({ editing = false }: { editing?: boolean }) {
         <RecordDates createdAt={idea.created_at} updatedAt={idea.updated_at} />
       </dl>
       {idea.project_slug && (
-        <Link className='underline' to={`/projetos/${idea.project_slug}`}>
+        <Link className='text-link' to={`/projects/${idea.project_slug}/overview`}>
           Abrir projeto vinculado
         </Link>
       )}
@@ -215,11 +221,11 @@ export function IdeaPage({ editing = false }: { editing?: boolean }) {
       )}
       <div className='flex flex-wrap gap-2'>
         <Button asChild>
-          <Link to={`/ideias/${id}/editar`}>Editar ideia</Link>
+          <Link to={`/ideas/${id}/edit`}>Editar ideia</Link>
         </Button>
         {!converted && idea.status !== 'archived' && (
-          <Button variant='outline' asChild>
-            <Link to={`/ideias/${id}/converter`}>Converter em projeto</Link>
+          <Button variant='secondary' asChild>
+            <Link to={`/ideas/${id}/convert`}>Converter em projeto</Link>
           </Button>
         )}
         {!converted && (

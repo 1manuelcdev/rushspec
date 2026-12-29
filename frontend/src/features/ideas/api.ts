@@ -31,3 +31,16 @@ export function useIdea(id: string) {
     queryFn: async () => (await api.get<Idea>(`/ideas/${encodeURIComponent(id)}`)).data,
   })
 }
+
+export function useIdeas(q = '', status = '', tag = '') {
+  return useQuery({
+    queryKey: ['ideas', 'list', q, status, tag],
+    queryFn: async ({ signal }) =>
+      (
+        await api.get<Idea[]>('/ideas', {
+          signal,
+          params: { q: q || undefined, status: status || undefined, tag: tag || undefined },
+        })
+      ).data,
+  })
+}

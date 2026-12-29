@@ -3,8 +3,11 @@ import { expect, test } from '@playwright/test'
 const email = process.env.RUSHSPEC_E2E_EMAIL
 const password = process.env.RUSHSPEC_E2E_PASSWORD
 
-test('organiza ideias e projetos com a API real e recupera a sessão', async ({ page, context }) => {
-  test.skip(!email || !password, 'Requer uma API de teste e credenciais de administrador.')
+test('organizes ideas and projects with the live API and restores the session', async ({
+  page,
+  context,
+}) => {
+  test.skip(!email || !password, 'Requires a test API and administrator credentials.')
   const title = `Feiras ${Date.now()}`
   const project = `Catálogo ${Date.now()}`
 
@@ -12,7 +15,11 @@ test('organiza ideias e projetos com a API real e recupera a sessão', async ({ 
   await page.getByLabel('E-mail').fill(email!)
   await page.getByLabel('Senha').fill(password!)
   await page.getByRole('button', { name: 'Entrar' }).click()
-  await expect(page).toHaveURL('/projetos')
+  await expect(page).toHaveURL('/')
+  await page
+    .getByRole('navigation', { name: 'Workspace' })
+    .getByRole('link', { name: 'Projetos', exact: true })
+    .click()
 
   await context.clearCookies({ name: 'rushspec_access' })
   await page.reload()
@@ -43,7 +50,7 @@ test('organiza ideias e projetos com a API real e recupera a sessão', async ({ 
   await page.getByRole('link', { name: 'Converter em projeto' }).click()
   await expect(page.getByLabel('Nome', { exact: true })).toHaveValue(title)
   await expect(page.getByLabel('Descrição')).toHaveValue('Consultar as feiras da cidade.')
-  await page.getByRole('link', { name: 'Cancelar' }).click()
+  await page.getByRole('link', { name: 'Voltar para a ideia' }).click()
   await expect(page.getByText('Rascunho')).toBeVisible()
   await page.getByRole('link', { name: 'Converter em projeto' }).click()
   await page.getByRole('combobox', { name: 'Tipo', exact: true }).selectOption('commercial')
@@ -58,7 +65,7 @@ test('organiza ideias e projetos com a API real e recupera a sessão', async ({ 
   await expect(page.getByRole('heading', { name: title })).toBeVisible()
   page.once('dialog', (dialog) => dialog.accept())
   await page.getByRole('button', { name: 'Excluir projeto' }).click()
-  await expect(page).toHaveURL('/projetos')
+  await expect(page).toHaveURL('/projects')
   await page.getByRole('link', { name: 'Ideias', exact: true }).click()
   await page.getByLabel('Buscar ideias').fill(title)
   await page.getByRole('link', { name: title }).click()

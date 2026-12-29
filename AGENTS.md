@@ -17,4 +17,16 @@
 - Organize o backend por domínio. Versione as mudanças de esquema com Alembic e valide com PostgreSQL as regras que dependem do banco.
 - Mantenha arquivos `.env` locais fora do Git e registre as variáveis necessárias nos exemplos e na documentação.
 
+## Interface
+
+- Use `BackLink` acima do título em detalhes e formulários. Indique o destino no rótulo em português do Brasil e passe uma rota explícita ao componente.
+- Use `Field`, `TextField` e `SelectField` para campos com rótulo visível. Use a classe `app-card` para superfícies com borda e deixe listas dentro de cards sem uma segunda moldura.
+- Use laranja vulcânico para ações primárias e estados ativos. Reserve o azul bebê para links contextuais, ações pontuais e séries secundárias dos gráficos.
+
+## Idioma
+
+- Escreva em inglês os segmentos fixos das rotas do frontend e da API, os nomes dos parâmetros e os identificadores do código.
+- Escreva em português do Brasil os comentários no código e os textos apresentados ao usuário, incluindo mensagens de erro exibidas pela interface.
+- Preserve os dados definidos pelo usuário, como nomes e slugs gerados a partir deles.
+
 Registre aqui os padrões de implementação já acordados e reutilizados no projeto. Mantenha decisões de uma fase no plano correspondente.

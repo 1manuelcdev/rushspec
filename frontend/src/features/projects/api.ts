@@ -38,3 +38,16 @@ export function useProject(slug: string) {
     queryFn: async () => (await api.get<Project>(`/projects/${encodeURIComponent(slug)}`)).data,
   })
 }
+
+export function useProjects(q = '', status = '', type = '') {
+  return useQuery({
+    queryKey: ['projects', 'list', q, status, type],
+    queryFn: async ({ signal }) =>
+      (
+        await api.get<Project[]>('/projects', {
+          signal,
+          params: { q: q || undefined, status: status || undefined, type: type || undefined },
+        })
+      ).data,
+  })
+}
