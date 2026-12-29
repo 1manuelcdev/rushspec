@@ -1,0 +1,20 @@
+# Orientações para agentes no RushSpec
+
+## Planejamento
+
+- Consulte `SPEC.md`, `FIRST-PLAN.md` e o plano da fase em `specs/` antes de implementar.
+- Trabalhe na fase aprovada e registre decisões e critérios de aceite no plano correspondente. Proponha mudanças de escopo antes de implementá-las.
+
+## Fluxo de entrega
+
+- Siga o [guia de contribuição](CONTRIBUTING.md). Crie branches `<tipo>/<descritor>` a partir de `develop` e use Conventional Commits.
+- Integre branches de trabalho por PR para `develop`. A única origem de PR para `main` é `develop`. Após a promoção, sincronize `develop` por avanço rápido e confira que as duas branches apontam para o mesmo commit.
+
+## Ferramentas e organização
+
+- Use pnpm em `frontend/` e uv em `backend/`. Versione os respectivos lockfiles com as alterações de dependências.
+- Organize o frontend por funcionalidade, com recursos compartilhados em `frontend/src/shared/`. Use Vitest e Playwright para as verificações pertinentes. A stack do projeto dispensa MSW e PostHog.
+- Organize o backend por domínio. Versione as mudanças de esquema com Alembic e valide com PostgreSQL as regras que dependem do banco.
+- Mantenha arquivos `.env` locais fora do Git e registre as variáveis necessárias nos exemplos e na documentação.
+
+Registre aqui os padrões de implementação já acordados e reutilizados no projeto. Mantenha decisões de uma fase no plano correspondente.
