@@ -1,6 +1,8 @@
-export function Brand() {
+export function Brand({ compact = false }: { compact?: boolean }) {
   return (
-    <span className='inline-flex items-center gap-3 font-heading text-lg font-semibold tracking-tight'>
+    <span
+      className={`inline-flex items-center font-heading text-lg font-semibold tracking-tight ${compact ? 'gap-0' : 'gap-3'}`}
+    >
       <img
         src='/rushspec-logo.png'
         alt=''

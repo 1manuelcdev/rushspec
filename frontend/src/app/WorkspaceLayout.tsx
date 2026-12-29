@@ -32,7 +32,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     <>
       <div className='flex h-16 shrink-0 items-center px-4'>
         <Link to='/' onClick={onNavigate} className='inline-flex rounded-md p-1'>
-          <Brand />
+          <Brand compact />
         </Link>
       </div>
       <nav aria-label='Workspace' className='grid content-start gap-1 px-3'>
