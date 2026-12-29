@@ -22,8 +22,8 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-border: var(--primary-border);
-  --color-secondary: var(--muted);
-  --color-secondary-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--muted);
@@ -51,6 +51,8 @@
   --primary: #ff7538;
   --primary-foreground: #111111;
   --primary-border: color-mix(in srgb, var(--primary) 35%, var(--border));
+  --secondary: #a8d8ff;
+  --secondary-foreground: #101a24;
   --selected: color-mix(in srgb, var(--primary) 12%, var(--card));
   --ring: var(--primary);
   --destructive: #fca5a5;
@@ -100,6 +102,10 @@
 
   .field-icon {
     @apply pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground;
+  }
+
+  .text-link {
+    @apply text-secondary underline decoration-secondary/45 underline-offset-4 hover:decoration-current;
   }
 
   .workspace-wrap {

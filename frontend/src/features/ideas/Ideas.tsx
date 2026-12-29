@@ -211,7 +211,7 @@ export function IdeaPage({ editing = false }: { editing?: boolean }) {
         <RecordDates createdAt={idea.created_at} updatedAt={idea.updated_at} />
       </dl>
       {idea.project_slug && (
-        <Link className='underline' to={`/projects/${idea.project_slug}/overview`}>
+        <Link className='text-link' to={`/projects/${idea.project_slug}/overview`}>
           Abrir projeto vinculado
         </Link>
       )}
@@ -224,7 +224,7 @@ export function IdeaPage({ editing = false }: { editing?: boolean }) {
           <Link to={`/ideas/${id}/edit`}>Editar ideia</Link>
         </Button>
         {!converted && idea.status !== 'archived' && (
-          <Button variant='outline' asChild>
+          <Button variant='secondary' asChild>
             <Link to={`/ideas/${id}/convert`}>Converter em projeto</Link>
           </Button>
         )}

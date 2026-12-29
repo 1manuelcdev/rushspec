@@ -7,7 +7,7 @@ import { projectStatuses, useProjects } from '@/features/projects/api'
 import { Button } from '@/shared/ui/button'
 import { CollectionList, CollectionRow } from '@/shared/ui/collection'
 
-const metricTones = ['bg-primary', 'bg-zinc-400', 'bg-zinc-600']
+const metricTones = ['bg-primary', 'bg-secondary', 'bg-zinc-600']
 
 type SummaryCardProps = {
   title: string
@@ -52,7 +52,7 @@ function SummaryCard({
         <Button
           asChild
           variant='ghost'
-          className='-mr-2 min-h-11 px-2 text-muted-foreground hover:text-primary'
+          className='-mr-2 min-h-11 px-2 text-secondary hover:text-secondary'
         >
           <Link to={to} aria-label={`Ver ${title.toLowerCase()}`}>
             <ArrowUpRight aria-hidden='true' size={17} />

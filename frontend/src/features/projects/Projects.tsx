@@ -315,7 +315,7 @@ export function ProjectPage({ editing = false }: { editing?: boolean }) {
           <dt className='font-medium'>Repositório</dt>
           <dd className='break-all'>
             {project.repository_url ? (
-              <a className='underline' href={project.repository_url}>
+              <a className='text-link' href={project.repository_url}>
                 {project.repository_url}
               </a>
             ) : (
@@ -327,7 +327,7 @@ export function ProjectPage({ editing = false }: { editing?: boolean }) {
           <div>
             <dt className='font-medium'>Origem</dt>
             <dd>
-              <Link className='underline' to={`/ideas/${project.idea_id}`}>
+              <Link className='text-link' to={`/ideas/${project.idea_id}`}>
                 Abrir ideia original
               </Link>
             </dd>
