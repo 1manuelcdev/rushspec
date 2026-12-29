@@ -31,7 +31,7 @@ def client() -> Iterator[TestClient]:
         ),
         connect_args={
             "connect_timeout": 3,
-            "options": f"-csearch_path={test_schema},public",
+            "options": f"-csearch_path={test_schema}",
         },
     )
     with engine.begin() as connection:
