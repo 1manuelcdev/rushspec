@@ -20,6 +20,7 @@
 ## Interface
 
 - Use `BackLink` acima do título em detalhes e formulários. Indique o destino no rótulo em português do Brasil e passe uma rota explícita ao componente.
+- Use `Field`, `TextField` e `SelectField` para campos com rótulo visível. Use a classe `app-card` para superfícies com borda e deixe listas dentro de cards sem uma segunda moldura.
 
 ## Idioma
 

@@ -7,6 +7,8 @@ import { projectStatuses, useProjects } from '@/features/projects/api'
 import { Button } from '@/shared/ui/button'
 import { CollectionList, CollectionRow } from '@/shared/ui/collection'
 
+const metricTones = ['bg-primary', 'bg-zinc-400', 'bg-zinc-600']
+
 type SummaryCardProps = {
   title: string
   to: string
@@ -34,11 +36,12 @@ function SummaryCard({
 }: SummaryCardProps) {
   return (
     <section
-      className={`grid min-w-0 content-start gap-5 rounded-xl border p-5 sm:p-6 ${featured ? 'border-primary-border bg-selected' : 'bg-card'}`}
+      className='app-card grid min-w-0 grid-rows-[auto_1fr] gap-5 p-5 sm:p-6'
       aria-label={title}
+      data-featured={featured || undefined}
     >
       <header className='flex min-w-0 items-center justify-between gap-2'>
-        <h2 className='flex items-center gap-2.5 font-heading text-base font-semibold'>
+        <h2 className='flex items-center gap-2.5 font-heading text-lg font-semibold'>
           <span
             className={`grid size-8 place-items-center rounded-md border bg-background ${featured ? 'border-primary-border text-primary' : 'text-muted-foreground'}`}
           >
@@ -68,22 +71,45 @@ function SummaryCard({
           </Button>
         </div>
       ) : (
-        <>
-          <p className='grid gap-1 text-sm text-muted-foreground'>
-            <span className='font-heading text-4xl leading-none font-semibold tracking-tight tabular-nums text-foreground'>
+        <div className='grid content-start gap-5'>
+          <p className='grid gap-1.5 text-sm text-muted-foreground'>
+            <span className='font-heading text-5xl leading-none font-semibold tracking-tight tabular-nums text-foreground'>
               {total}
             </span>
             {totalLabel}
           </p>
-          <dl className='grid grid-cols-2 gap-3 border-t pt-4 text-sm'>
-            {metrics.map(({ label, value }) => (
-              <div key={label} className='grid gap-1'>
-                <dt className='text-muted-foreground'>{label}</dt>
-                <dd className='font-medium tabular-nums'>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </>
+          <div className='grid gap-3'>
+            <div
+              aria-hidden='true'
+              className='flex h-1.5 gap-0.5 overflow-hidden rounded-full bg-muted'
+            >
+              {metrics.map(
+                ({ label, value }, index) =>
+                  value > 0 && (
+                    <span
+                      key={label}
+                      className={metricTones[index]}
+                      style={{ flexGrow: value, flexBasis: 0 }}
+                    />
+                  ),
+              )}
+            </div>
+            <dl className='flex flex-wrap gap-x-5 gap-y-2 text-sm'>
+              {metrics.map(({ label, value }, index) => (
+                <div key={label} className='flex items-center gap-1.5'>
+                  <dt className='flex items-center gap-1.5 text-muted-foreground'>
+                    <span
+                      aria-hidden='true'
+                      className={`size-1.5 rounded-full ${metricTones[index]}`}
+                    />
+                    {label}
+                  </dt>
+                  <dd className='font-medium tabular-nums'>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
       )}
     </section>
   )
@@ -108,11 +134,14 @@ export function OverviewPage() {
     projects.data?.filter(({ status }) =>
       ['planning', 'specification', 'development'].includes(status),
     ).length ?? 0
+  const paused = projects.data?.filter(({ status }) => status === 'paused').length ?? 0
   const completed = projects.data?.filter(({ status }) => status === 'completed').length ?? 0
 
   return (
-    <div className='grid gap-5'>
-      <h1 className='font-heading text-3xl font-semibold tracking-tight'>Visão geral</h1>
+    <div className='grid gap-5 md:gap-6'>
+      <h1 className='font-heading text-3xl font-semibold tracking-tight md:text-4xl'>
+        Visão geral
+      </h1>
       <div className='grid gap-4 lg:grid-cols-2'>
         <SummaryCard
           title='Ideias'
@@ -140,6 +169,7 @@ export function OverviewPage() {
           metrics={[
             { label: 'Ativos', value: active },
             { label: 'Concluídos', value: completed },
+            { label: 'Pausados', value: paused },
           ]}
           loading={projects.isPending}
           failed={projects.isError}
@@ -148,17 +178,14 @@ export function OverviewPage() {
           }}
         />
       </div>
-      <section
-        className='grid gap-4 rounded-xl border bg-card p-5 sm:p-6'
-        aria-labelledby='recent-heading'
-      >
+      <section className='app-card grid gap-4 p-5 sm:p-6' aria-labelledby='recent-heading'>
         <h2 id='recent-heading' className='font-heading text-lg font-semibold tracking-tight'>
           Atualizados recentemente
         </h2>
-        <div className='grid gap-5 xl:grid-cols-2'>
+        <div className='grid gap-5 xl:grid-cols-2 xl:gap-7'>
           <RecentGroup title='Ideias'>
             {ideas.data?.length ? (
-              <CollectionList>
+              <CollectionList flush>
                 {ideas.data.slice(0, 3).map((idea) => (
                   <CollectionRow
                     key={idea.id}
@@ -181,7 +208,7 @@ export function OverviewPage() {
           </RecentGroup>
           <RecentGroup title='Projetos'>
             {projects.data?.length ? (
-              <CollectionList>
+              <CollectionList flush>
                 {projects.data.slice(0, 3).map((project) => (
                   <CollectionRow
                     key={project.slug}

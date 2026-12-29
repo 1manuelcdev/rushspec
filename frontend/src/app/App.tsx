@@ -14,6 +14,7 @@ import {
 import { OverviewPage } from '@/features/overview/OverviewPage'
 import { BackLink } from '@/shared/ui/back-link'
 import { Button } from '@/shared/ui/button'
+import { Field } from '@/shared/ui/record-fields'
 
 const WorkspaceLayout = lazy(() => import('./WorkspaceLayout'))
 
@@ -30,7 +31,7 @@ function LoginPage() {
     >
       <form
         data-enter
-        className='login-panel w-full max-w-[25rem] space-y-5 rounded-lg border bg-card p-6 sm:p-8'
+        className='app-card login-panel w-full max-w-[25rem] space-y-5 p-6 sm:p-8'
         onSubmit={async (event) => {
           event.preventDefault()
           setSubmitting(true)
@@ -49,28 +50,22 @@ function LoginPage() {
           </h1>
           <p className='text-sm text-muted-foreground'>Entre para acessar seu workspace.</p>
         </header>
-        <label className='block space-y-2 text-sm font-medium'>
-          E-mail
-          <input
-            required
-            type='email'
-            autoComplete='username'
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            className='h-11 w-full rounded-md border border-input bg-field px-3 font-normal'
-          />
-        </label>
-        <label className='block space-y-2 text-sm font-medium'>
-          Senha
-          <input
-            required
-            type='password'
-            autoComplete='current-password'
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            className='h-11 w-full rounded-md border border-input bg-field px-3 font-normal'
-          />
-        </label>
+        <Field
+          label='E-mail'
+          required
+          type='email'
+          autoComplete='username'
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+        />
+        <Field
+          label='Senha'
+          required
+          type='password'
+          autoComplete='current-password'
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+        />
         <Button type='submit' className='min-h-11 w-full' disabled={submitting}>
           {submitting ? 'Entrando…' : 'Entrar'}
         </Button>

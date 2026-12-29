@@ -195,7 +195,7 @@ export function IdeaPage({ editing = false }: { editing?: boolean }) {
         </h1>
         <p className='text-muted-foreground'>{ideaStatuses[idea.status]}</p>
       </header>
-      <dl className='grid gap-4 rounded-lg border bg-card p-4 [overflow-wrap:anywhere] md:p-6'>
+      <dl className='app-card grid gap-4 p-4 [overflow-wrap:anywhere] md:p-6'>
         {Object.entries(ideaTextFields).map(([name, label]) => (
           <div key={name}>
             <dt className='font-medium'>{label}</dt>

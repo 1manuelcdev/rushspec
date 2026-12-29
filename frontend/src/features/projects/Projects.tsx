@@ -290,7 +290,7 @@ export function ProjectPage({ editing = false }: { editing?: boolean }) {
           {projectTypes[project.type]} · {projectStatuses[project.status]}
         </p>
       </header>
-      <dl className='grid gap-4 rounded-lg border bg-card p-4 [overflow-wrap:anywhere] md:p-6'>
+      <dl className='app-card grid gap-4 p-4 [overflow-wrap:anywhere] md:p-6'>
         {Object.entries(projectTextFields).map(([name, label]) => (
           <div key={name}>
             <dt className='font-medium'>{label}</dt>
