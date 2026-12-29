@@ -1,0 +1,75 @@
+.login-layout {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 3rem 1.25rem;
+  background: var(--background);
+}
+
+.login-panel {
+  width: min(100%, 24rem);
+  animation: login-enter 220ms ease-out;
+}
+
+.login-brand {
+  display: inline-flex;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.login-brand .inline-flex {
+  gap: 0;
+  font-size: 1rem;
+}
+
+.login-brand img {
+  width: 2rem;
+  height: 2rem;
+}
+
+.login-back {
+  margin-top: 2rem;
+}
+
+.login-heading {
+  margin-top: 1.75rem;
+}
+
+.login-heading h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 6vw, 2.5rem);
+  font-weight: 550;
+  letter-spacing: -0.06em;
+  line-height: 1.08;
+}
+
+.login-heading p {
+  margin: 0.7rem 0 0;
+  color: #b1b4ba;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.login-form {
+  display: grid;
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+
+.login-form button {
+  margin-top: 0.2rem;
+}
+
+@keyframes login-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-panel {
+    animation: none;
+  }
+}

@@ -1,10 +1,14 @@
 import { expect, test } from '@playwright/test'
 
-test('redirects an anonymous session to login', async ({ page }) => {
+test('shows the public landing page to an anonymous session', async ({ page }) => {
   await page.route('**/api/auth/me', (route) => route.fulfill({ status: 401 }))
   await page.goto('/')
-  await expect(page).toHaveURL('/login')
-  await expect(page.getByRole('heading', { name: 'RushSpec' })).toBeVisible()
+  await expect(page).toHaveURL('/')
+  await expect(page.getByRole('heading', { name: /Da ideia à especificação/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Acessar workspace/ })).toHaveAttribute(
+    'href',
+    '/login',
+  )
 })
 
 test('signs in and opens the private workspace', async ({ page }) => {

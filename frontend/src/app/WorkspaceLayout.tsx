@@ -15,7 +15,7 @@ const destinations = [
   { to: '/projects', label: 'Projetos', icon: FolderKanban },
 ]
 
-export default function WorkspaceLayout() {
+export default function WorkspaceLayout({ children }: { children?: React.ReactNode }) {
   const { user, signOut } = useAuthContext()
   const [signingOut, setSigningOut] = useState(false)
 
@@ -111,7 +111,7 @@ export default function WorkspaceLayout() {
         tabIndex={-1}
         className='workspace-wrap min-w-0 pt-6 pb-[calc(5rem+env(safe-area-inset-bottom))] md:py-10'
       >
-        <Outlet />
+        {children ?? <Outlet />}
       </main>
       <MobileBottomNavigation
         destinations={destinations}
