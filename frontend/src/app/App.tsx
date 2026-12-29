@@ -24,6 +24,9 @@ import { Button } from '@/shared/ui/button'
 import { Field } from '@/shared/ui/record-fields'
 
 const WorkspaceLayout = lazy(() => import('./WorkspaceLayout'))
+const LandingPage = lazy(() =>
+  import('@/features/landing/LandingPage').then(({ LandingPage }) => ({ default: LandingPage })),
+)
 
 function LoginPage() {
   const { signIn } = useAuthContext()
@@ -87,6 +90,26 @@ function AuthenticatedRoute({ children }: { children: React.ReactNode }) {
   return user ? children : <Navigate to='/login' replace />
 }
 
+function RootRoute() {
+  const { user, loading } = useAuthContext()
+  if (loading) return <main className='min-h-svh p-8 text-muted-foreground'>Carregando…</main>
+  if (!user) {
+    return (
+      <Suspense fallback={<main className='min-h-svh' />}>
+        <LandingPage />
+      </Suspense>
+    )
+  }
+
+  return (
+    <Suspense fallback={<main className='p-8 text-muted-foreground'>Carregando…</main>}>
+      <WorkspaceLayout>
+        <OverviewPage />
+      </WorkspaceLayout>
+    </Suspense>
+  )
+}
+
 function LoginRoute() {
   const { user, loading } = useAuthContext()
   if (loading) return <main className='p-8 text-muted-foreground'>Carregando…</main>
@@ -105,6 +128,7 @@ function NotFoundPage() {
 export function App() {
   return (
     <Routes>
+      <Route path='/' element={<RootRoute />} />
       <Route path='/login' element={<LoginRoute />} />
       <Route
         element={
@@ -115,8 +139,7 @@ export function App() {
           </AuthenticatedRoute>
         }
       >
-        <Route path='/' element={<OverviewPage />} />
-        <Route path='/workspace' element={<Navigate to='/' replace />} />
+        <Route path='/workspace' element={<OverviewPage />} />
         <Route path='/projects' element={<ProjectsPage />} />
         <Route path='/projects/new' element={<NewProjectPage />} />
         <Route path='/projects/:slug/overview' element={<ProjectPage />} />
