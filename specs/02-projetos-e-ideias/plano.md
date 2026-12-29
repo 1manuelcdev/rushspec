@@ -1,6 +1,6 @@
 # Fase 02 — Projetos e ideias
 
-**Estado:** Aprovada.
+**Estado:** Concluída.
 
 ## Objetivo
 

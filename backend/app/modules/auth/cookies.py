@@ -57,7 +57,7 @@ def require_csrf(
     if (
         csrf_cookie is None
         or csrf_header is None
-        or not secrets.compare_digest(csrf_cookie, csrf_header)
+        or not secrets.compare_digest(csrf_cookie.encode(), csrf_header.encode())
         or not verify_csrf(session, access_token, csrf_cookie)
     ):
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Verificação CSRF inválida.")

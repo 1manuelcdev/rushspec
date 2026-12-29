@@ -9,16 +9,6 @@ import { api } from '@/shared/api/api'
 
 const queryClient = new QueryClient()
 
-function csrfToken() {
-  const value = document.cookie
-    .split('; ')
-    .find((cookie) => cookie.startsWith('rushspec_csrf='))
-    ?.split('=')
-    .slice(1)
-    .join('=')
-  return value ? decodeURIComponent(value) : undefined
-}
-
 export function AppProviders({ children }: PropsWithChildren) {
   const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
@@ -37,9 +27,8 @@ export function AppProviders({ children }: PropsWithChildren) {
   }
 
   async function signOut() {
-    await api.post('/auth/logout', undefined, {
-      headers: csrfToken() ? { 'X-CSRF-Token': csrfToken() } : undefined,
-    })
+    await api.post('/auth/logout')
+    queryClient.clear()
     setUser(null)
   }
 

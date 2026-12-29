@@ -12,11 +12,12 @@ test('loga e abre o workspace privado', async ({ page }) => {
   await page.route('**/api/auth/login', (route) =>
     route.fulfill({ json: { email: 'admin@example.com' } }),
   )
+  await page.route('**/api/projects', (route) => route.fulfill({ json: [] }))
   await page.goto('/login')
   await page.getByLabel('E-mail').fill('admin@example.com')
   await page.getByLabel('Senha').fill('test-password-long')
   await page.getByRole('button', { name: 'Entrar' }).click()
-  await expect(page.getByRole('heading', { name: 'Workspace' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Projetos' })).toBeVisible()
   await expect(page.getByText('admin@example.com')).toBeVisible()
 })
 

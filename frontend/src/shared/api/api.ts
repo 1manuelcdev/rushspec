@@ -20,6 +20,13 @@ function csrfToken() {
   return value ? decodeURIComponent(value) : undefined
 }
 
+api.interceptors.request.use((request) => {
+  if (['post', 'put', 'patch', 'delete'].includes(request.method ?? '')) {
+    request.headers.set('X-CSRF-Token', csrfToken() ?? null)
+  }
+  return request
+})
+
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
@@ -27,7 +34,6 @@ api.interceptors.response.use(
     if (
       error.response?.status !== 401 ||
       !original ||
-      original.url === '/auth/me' ||
       original.url === '/auth/refresh' ||
       original.url === '/auth/login' ||
       original._rushspecRetried
@@ -36,19 +42,14 @@ api.interceptors.response.use(
     }
     original._rushspecRetried = true
     try {
-      const csrf = csrfToken()
+      if (!refreshRequest && !csrfToken()) return Promise.reject(error)
       refreshRequest ??= api
-        .post('/auth/refresh', undefined, {
-          headers: csrf ? { 'X-CSRF-Token': csrf } : undefined,
-        })
+        .post('/auth/refresh')
         .then(() => undefined)
         .finally(() => {
           refreshRequest = null
         })
       await refreshRequest
-      if (original.url === '/auth/logout') {
-        original.headers.set('X-CSRF-Token', csrfToken())
-      }
       return api(original)
     } catch {
       return Promise.reject(error)

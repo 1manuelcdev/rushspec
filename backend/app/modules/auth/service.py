@@ -92,19 +92,11 @@ def user_for_access_token(session: Session, token: str | None) -> User | None:
     return session.get(User, auth_session.user_id)
 
 
-def revoke_access_session(
-    session: Session, access_token: str | None, refresh_token: str | None
-) -> bool:
-    candidates = [token for token in (access_token, refresh_token) if token]
-    if not candidates:
+def revoke_access_session(session: Session, access_token: str | None) -> bool:
+    if not access_token:
         return False
-
-    token_hashes = [hash_token(token) for token in candidates]
     auth_session = session.scalar(
-        select(AuthSession).where(
-            (AuthSession.access_token_hash.in_(token_hashes))
-            | (AuthSession.refresh_token_hash.in_(token_hashes))
-        )
+        select(AuthSession).where(AuthSession.access_token_hash == hash_token(access_token))
     )
     if auth_session is None:
         return False

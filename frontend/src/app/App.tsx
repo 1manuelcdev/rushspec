@@ -1,8 +1,15 @@
 import { useState } from 'react'
-import { Link, Navigate, Route, Routes } from 'react-router'
+import { Link, Navigate, NavLink, Outlet, Route, Routes } from 'react-router'
 import { toast } from 'sonner'
 
 import { useAuthContext } from '@/app/auth-context'
+import { IdeaPage, IdeasPage, NewIdeaPage } from '@/features/ideas/Ideas'
+import {
+  ConvertIdeaPage,
+  NewProjectPage,
+  ProjectPage,
+  ProjectsPage,
+} from '@/features/projects/Projects'
 import { Button } from '@/shared/ui/button'
 
 function LoginPage() {
@@ -61,12 +68,28 @@ function LoginPage() {
   )
 }
 
-function WorkspacePage() {
+function WorkspaceLayout() {
   const { user, signOut } = useAuthContext()
   return (
     <main className='mx-auto flex min-h-svh max-w-5xl flex-col px-6 py-8'>
-      <header className='flex items-center justify-between border-b pb-5'>
-        <h1 className='font-heading text-2xl font-semibold'>RushSpec</h1>
+      <header className='flex flex-wrap items-center justify-between gap-3 border-b pb-5'>
+        <Link className='font-heading text-2xl font-semibold' to='/projetos'>
+          RushSpec
+        </Link>
+        <nav className='flex gap-4 text-sm' aria-label='Workspace'>
+          <NavLink
+            className='aria-[current=page]:font-semibold aria-[current=page]:underline'
+            to='/projetos'
+          >
+            Projetos
+          </NavLink>
+          <NavLink
+            className='aria-[current=page]:font-semibold aria-[current=page]:underline'
+            to='/ideias'
+          >
+            Ideias
+          </NavLink>
+        </nav>
         <div className='flex items-center gap-4'>
           <span className='text-sm text-muted-foreground'>{user?.email}</span>
           <Button
@@ -83,9 +106,9 @@ function WorkspacePage() {
           </Button>
         </div>
       </header>
-      <section className='py-12'>
-        <h2 className='font-heading text-3xl font-semibold tracking-tight'>Workspace</h2>
-      </section>
+      <div className='py-8'>
+        <Outlet />
+      </div>
     </main>
   )
 }
@@ -99,13 +122,13 @@ function AuthenticatedRoute({ children }: { children: React.ReactNode }) {
 function RootRoute() {
   const { user, loading } = useAuthContext()
   if (loading) return <main className='p-8 text-muted-foreground'>Carregando…</main>
-  return <Navigate to={user ? '/workspace' : '/login'} replace />
+  return <Navigate to={user ? '/projetos' : '/login'} replace />
 }
 
 function LoginRoute() {
   const { user, loading } = useAuthContext()
   if (loading) return <main className='p-8 text-muted-foreground'>Carregando…</main>
-  return user ? <Navigate to='/workspace' replace /> : <LoginPage />
+  return user ? <Navigate to='/projetos' replace /> : <LoginPage />
 }
 
 function NotFoundPage() {
@@ -125,13 +148,23 @@ export function App() {
       <Route path='/' element={<RootRoute />} />
       <Route path='/login' element={<LoginRoute />} />
       <Route
-        path='/workspace'
         element={
           <AuthenticatedRoute>
-            <WorkspacePage />
+            <WorkspaceLayout />
           </AuthenticatedRoute>
         }
-      />
+      >
+        <Route path='/workspace' element={<Navigate to='/projetos' replace />} />
+        <Route path='/projetos' element={<ProjectsPage />} />
+        <Route path='/projetos/novo' element={<NewProjectPage />} />
+        <Route path='/projetos/:slug' element={<ProjectPage />} />
+        <Route path='/projetos/:slug/editar' element={<ProjectPage editing />} />
+        <Route path='/ideias' element={<IdeasPage />} />
+        <Route path='/ideias/nova' element={<NewIdeaPage />} />
+        <Route path='/ideias/:id' element={<IdeaPage />} />
+        <Route path='/ideias/:id/editar' element={<IdeaPage editing />} />
+        <Route path='/ideias/:id/converter' element={<ConvertIdeaPage />} />
+      </Route>
       <Route path='*' element={<NotFoundPage />} />
     </Routes>
   )

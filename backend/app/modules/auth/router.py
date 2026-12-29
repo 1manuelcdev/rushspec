@@ -10,10 +10,9 @@ from app.db.session import get_session
 from app.modules.auth.cookies import (
     CSRF_HEADER,
     clear_auth_cookies,
-    require_csrf,
     set_auth_cookies,
 )
-from app.modules.auth.dependencies import current_user
+from app.modules.auth.dependencies import WriteUser, current_user
 from app.modules.auth.models import AuthSession
 from app.modules.auth.schemas import CurrentUser, LoginRequest
 from app.modules.auth.service import (
@@ -60,7 +59,7 @@ def refresh(
         refresh_token is None
         or csrf_cookie is None
         or csrf_header is None
-        or not secrets.compare_digest(csrf_cookie, csrf_header)
+        or not secrets.compare_digest(csrf_cookie.encode(), csrf_header.encode())
     ):
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Verificação CSRF inválida.")
 
@@ -95,14 +94,11 @@ def refresh(
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
 def logout(
     response: Response,
+    _user: WriteUser,
     session: Annotated[Session, Depends(get_session)],
     access_token: Annotated[str | None, Cookie(alias="rushspec_access")] = None,
-    refresh_token: Annotated[str | None, Cookie(alias="rushspec_refresh")] = None,
-    csrf_cookie: Annotated[str | None, Cookie(alias="rushspec_csrf")] = None,
-    csrf_header: Annotated[str | None, Header(alias=CSRF_HEADER)] = None,
 ) -> Response:
-    require_csrf(session, access_token, csrf_cookie, csrf_header)
-    revoke_access_session(session, access_token, refresh_token)
+    revoke_access_session(session, access_token)
     session.commit()
     clear_auth_cookies(response)
     response.status_code = status.HTTP_204_NO_CONTENT
