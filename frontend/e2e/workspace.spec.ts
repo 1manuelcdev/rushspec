@@ -15,7 +15,11 @@ test('organizes ideas and projects with the live API and restores the session', 
   await page.getByLabel('E-mail').fill(email!)
   await page.getByLabel('Senha').fill(password!)
   await page.getByRole('button', { name: 'Entrar' }).click()
-  await expect(page).toHaveURL('/projects')
+  await expect(page).toHaveURL('/')
+  await page
+    .getByRole('navigation', { name: 'Workspace' })
+    .getByRole('link', { name: 'Projetos', exact: true })
+    .click()
 
   await context.clearCookies({ name: 'rushspec_access' })
   await page.reload()
@@ -46,7 +50,7 @@ test('organizes ideas and projects with the live API and restores the session', 
   await page.getByRole('link', { name: 'Converter em projeto' }).click()
   await expect(page.getByLabel('Nome', { exact: true })).toHaveValue(title)
   await expect(page.getByLabel('Descrição')).toHaveValue('Consultar as feiras da cidade.')
-  await page.getByRole('link', { name: 'Cancelar' }).click()
+  await page.getByRole('link', { name: 'Voltar para a ideia' }).click()
   await expect(page.getByText('Rascunho')).toBeVisible()
   await page.getByRole('link', { name: 'Converter em projeto' }).click()
   await page.getByRole('combobox', { name: 'Tipo', exact: true }).selectOption('commercial')

@@ -17,6 +17,10 @@
 - Organize o backend por domínio. Versione as mudanças de esquema com Alembic e valide com PostgreSQL as regras que dependem do banco.
 - Mantenha arquivos `.env` locais fora do Git e registre as variáveis necessárias nos exemplos e na documentação.
 
+## Interface
+
+- Use `BackLink` acima do título em detalhes e formulários. Indique o destino no rótulo em português do Brasil e passe uma rota explícita ao componente.
+
 ## Idioma
 
 - Escreva em inglês os segmentos fixos das rotas do frontend e da API, os nomes dos parâmetros e os identificadores do código.

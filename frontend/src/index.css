@@ -39,18 +39,18 @@
 :root {
   color-scheme: dark;
   --radius: 0.5rem;
-  --background: #0f0f0f;
+  --background: #0a0a0a;
   --foreground: #f5f5f5;
-  --card: #1a1a1a;
-  --sidebar: #151515;
+  --card: #111111;
+  --sidebar: #0d0d0d;
   --muted: #242424;
   --muted-foreground: #aaaaaa;
-  --border: #303030;
+  --border: #292929;
   --input: #5e5e5e;
-  --primary: #dafa9c;
-  --primary-foreground: #18240e;
-  --selected: #232a1b;
-  --ring: #dafa9c;
+  --primary: #ededed;
+  --primary-foreground: #111111;
+  --selected: #242424;
+  --ring: #ededed;
   --destructive: #fca5a5;
 }
 
@@ -89,10 +89,6 @@
 
   .skip-link:focus {
     transform: translateY(0);
-  }
-
-  .login-panel {
-    border-top-color: color-mix(in srgb, var(--primary) 60%, var(--border));
   }
 
   @media (prefers-reduced-motion: no-preference) {

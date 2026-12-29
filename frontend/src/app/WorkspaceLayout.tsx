@@ -1,4 +1,4 @@
-import { ChevronRight, FolderKanban, Lightbulb, LogOut, PanelLeft, X } from 'lucide-react'
+import { ChevronRight, FolderKanban, House, Lightbulb, LogOut, PanelLeft, X } from 'lucide-react'
 import { Dialog } from 'radix-ui'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
@@ -9,8 +9,9 @@ import { useAuthContext } from '@/app/auth-context'
 import { Button } from '@/shared/ui/button'
 
 const destinations = [
-  { to: '/projects', label: 'Projetos', icon: FolderKanban },
+  { to: '/', label: 'Visão geral', icon: House },
   { to: '/ideas', label: 'Ideias', icon: Lightbulb },
+  { to: '/projects', label: 'Projetos', icon: FolderKanban },
 ]
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
@@ -30,7 +31,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <>
       <div className='flex h-16 shrink-0 items-center px-4'>
-        <Link to='/projects' onClick={onNavigate} className='inline-flex rounded-md p-1'>
+        <Link to='/' onClick={onNavigate} className='inline-flex rounded-md p-1'>
           <Brand />
         </Link>
       </div>
@@ -39,8 +40,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           <NavLink
             key={to}
             to={to}
+            end={to === '/'}
             onClick={onNavigate}
-            className='grid min-h-11 grid-cols-[20px_1fr] items-center gap-3 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:bg-selected aria-[current=page]:text-primary motion-reduce:transition-none'
+            className='grid min-h-11 grid-cols-[20px_1fr] items-center gap-3 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:bg-selected aria-[current=page]:text-foreground motion-reduce:transition-none'
           >
             <Icon aria-hidden='true' size={18} />
             {label}
@@ -81,7 +83,7 @@ export default function WorkspaceLayout() {
   }, [])
 
   return (
-    <div className='workspace-shell min-h-svh md:grid md:grid-cols-[14rem_minmax(0,1fr)]'>
+    <div className='workspace-shell min-h-svh md:grid md:grid-cols-[13.5rem_minmax(0,1fr)]'>
       <a href='#content' className='skip-link'>
         Pular para o conteúdo
       </a>
@@ -89,7 +91,7 @@ export default function WorkspaceLayout() {
         <SidebarContent />
       </aside>
       <div className='min-w-0'>
-        <header className='flex min-h-16 items-center border-b bg-background'>
+        <header className='flex min-h-14 items-center border-b bg-background'>
           <div className='workspace-wrap flex min-w-0 items-center gap-3'>
             <div className='md:hidden'>
               <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -132,9 +134,7 @@ export default function WorkspaceLayout() {
               {area && (
                 <>
                   <ChevronRight aria-hidden='true' size={14} className='text-muted-foreground' />
-                  <Link to={area.to} className='rounded-sm font-medium hover:text-primary'>
-                    {area.label}
-                  </Link>
+                  <span className='font-medium'>{area.label}</span>
                 </>
               )}
             </div>

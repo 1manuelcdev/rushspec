@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { FolderKanban, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
@@ -7,25 +7,25 @@ import { toast } from 'sonner'
 import { useIdea } from '@/features/ideas/api'
 import { api } from '@/shared/api/api'
 import { errorMessage, textValue } from '@/shared/lib/record-form'
+import { BackLink } from '@/shared/ui/back-link'
 import { Button } from '@/shared/ui/button'
 import { CollectionEmpty, CollectionList, CollectionRow } from '@/shared/ui/collection'
 import { Field, RecordDates, RecordError, SelectField, TextField } from '@/shared/ui/record-fields'
 
-import { type Project, type ProjectFields, projectStatuses, projectTypes, useProject } from './api'
+import {
+  type Project,
+  type ProjectFields,
+  projectStatuses,
+  projectTypes,
+  useProject,
+  useProjects,
+} from './api'
 
 export function ProjectsPage() {
   const [q, setSearch] = useState('')
   const [status, setStatus] = useState('')
   const [type, setType] = useState('')
-  const projects = useQuery({
-    queryKey: ['projects', 'list', q, status, type],
-    queryFn: async () =>
-      (
-        await api.get<Project[]>('/projects', {
-          params: { q, status: status || undefined, type: type || undefined },
-        })
-      ).data,
-  })
+  const projects = useProjects(q, status, type)
 
   return (
     <section className='grid gap-5'>
@@ -134,7 +134,7 @@ function ProjectForm({
       navigate(`/projects/${saved.slug}/overview`)
     },
   })
-  const back = project
+  const backTo = project
     ? `/projects/${project.slug}/overview`
     : origin
       ? `/ideas/${origin.id}`
@@ -142,6 +142,13 @@ function ProjectForm({
 
   return (
     <section className='grid max-w-2xl gap-5'>
+      <BackLink to={backTo}>
+        {project
+          ? 'Voltar para o projeto'
+          : origin
+            ? 'Voltar para a ideia'
+            : 'Voltar para projetos'}
+      </BackLink>
       <h1 className='font-heading text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] md:text-4xl'>
         {project ? 'Editar projeto' : origin ? 'Converter em projeto' : 'Novo projeto'}
       </h1>
@@ -221,9 +228,6 @@ function ProjectForm({
           <Button type='submit' disabled={save.isPending}>
             {origin ? 'Converter' : 'Salvar projeto'}
           </Button>
-          <Button variant='outline' asChild>
-            <Link to={back}>Cancelar</Link>
-          </Button>
         </div>
       </form>
     </section>
@@ -244,9 +248,7 @@ export function ConvertIdeaPage() {
     return (
       <RecordError>
         Esta ideia não está disponível para conversão.{' '}
-        <Link className='underline' to={`/ideas/${id}`}>
-          Abrir ideia
-        </Link>
+        <BackLink to={`/ideas/${id}`}>Voltar para a ideia</BackLink>
       </RecordError>
     )
   }
@@ -279,9 +281,7 @@ export function ProjectPage({ editing = false }: { editing?: boolean }) {
   if (editing) return <ProjectForm key={slug} project={project} />
   return (
     <section className='grid max-w-3xl gap-5'>
-      <Link className='text-sm underline' to='/projects'>
-        Todos os projetos
-      </Link>
+      <BackLink to='/projects'>Voltar para projetos</BackLink>
       <header className='grid gap-2'>
         <h1 className='font-heading text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] md:text-4xl'>
           {project.name}

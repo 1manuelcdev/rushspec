@@ -72,3 +72,5 @@ Foram aprovados os campos obrigatórios acima, a conversão de qualquer ideia ab
 ## Refinamento de interface
 
 O workspace usa tema escuro fixo. Projetos, Ideias e a conta ficam na barra lateral no desktop e em um menu lateral no celular. A navegação mantém o foco acessível ao abrir e fechar o menu e identifica a área atual.
+
+A Visão geral é a entrada após o login. Ela apresenta Ideias antes de Projetos, com contagens de registros não arquivados, situação e os três registros mais recentes de cada área. A barra lateral segue a mesma ordem. Detalhes e formulários usam um botão de voltar acima do título, com o destino no rótulo.

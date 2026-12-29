@@ -23,9 +23,9 @@ export function CollectionRow({
     <li className='first:rounded-t-lg last:rounded-b-lg'>
       <Link
         to={to}
-        className='group grid min-h-16 grid-cols-[2.25rem_minmax(0,1fr)_1rem] items-center gap-3 rounded-[inherit] p-3 transition-colors hover:bg-muted focus-visible:outline-offset-[-2px] motion-reduce:transition-none sm:gap-4 sm:px-4'
+        className='group grid min-h-14 grid-cols-[1.125rem_minmax(0,1fr)_1rem] items-center gap-3 rounded-[inherit] p-3 transition-colors hover:bg-muted focus-visible:outline-offset-[-2px] motion-reduce:transition-none sm:gap-4 sm:px-4'
       >
-        <span className='grid size-9 place-items-center rounded-md border bg-background text-muted-foreground'>
+        <span className='grid place-items-center text-muted-foreground'>
           <Icon aria-hidden='true' size={17} />
         </span>
         <span className='flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1'>
@@ -47,7 +47,7 @@ export function CollectionRow({
 
 export function CollectionEmpty({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
   return (
-    <div className='flex min-h-40 flex-col items-center justify-center gap-3 rounded-lg border bg-card p-6 text-center text-sm text-muted-foreground'>
+    <div className='flex min-h-28 flex-col items-center justify-center gap-3 rounded-lg border bg-card p-6 text-center text-sm text-muted-foreground'>
       <Icon aria-hidden='true' size={23} strokeWidth={1.5} />
       <p>{children}</p>
     </div>

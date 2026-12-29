@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from 'react'
-import { Link, Navigate, Route, Routes } from 'react-router'
+import { Navigate, Route, Routes } from 'react-router'
 import { toast } from 'sonner'
 
 import { Brand } from '@/app/Brand'
@@ -11,6 +11,8 @@ import {
   ProjectPage,
   ProjectsPage,
 } from '@/features/projects/Projects'
+import { OverviewPage } from '@/features/overview/OverviewPage'
+import { BackLink } from '@/shared/ui/back-link'
 import { Button } from '@/shared/ui/button'
 
 const WorkspaceLayout = lazy(() => import('./WorkspaceLayout'))
@@ -83,25 +85,17 @@ function AuthenticatedRoute({ children }: { children: React.ReactNode }) {
   return user ? children : <Navigate to='/login' replace />
 }
 
-function RootRoute() {
-  const { user, loading } = useAuthContext()
-  if (loading) return <main className='p-8 text-muted-foreground'>Carregando…</main>
-  return <Navigate to={user ? '/projects' : '/login'} replace />
-}
-
 function LoginRoute() {
   const { user, loading } = useAuthContext()
   if (loading) return <main className='p-8 text-muted-foreground'>Carregando…</main>
-  return user ? <Navigate to='/projects' replace /> : <LoginPage />
+  return user ? <Navigate to='/' replace /> : <LoginPage />
 }
 
 function NotFoundPage() {
   return (
     <main className='mx-auto max-w-3xl space-y-3 px-6 py-12'>
       <h1 className='font-heading text-3xl font-semibold tracking-tight'>Página não encontrada</h1>
-      <Button asChild>
-        <Link to='/'>Voltar ao início</Link>
-      </Button>
+      <BackLink to='/'>Voltar ao início</BackLink>
     </main>
   )
 }
@@ -109,7 +103,6 @@ function NotFoundPage() {
 export function App() {
   return (
     <Routes>
-      <Route path='/' element={<RootRoute />} />
       <Route path='/login' element={<LoginRoute />} />
       <Route
         element={
@@ -120,7 +113,8 @@ export function App() {
           </AuthenticatedRoute>
         }
       >
-        <Route path='/workspace' element={<Navigate to='/projects' replace />} />
+        <Route path='/' element={<OverviewPage />} />
+        <Route path='/workspace' element={<Navigate to='/' replace />} />
         <Route path='/projects' element={<ProjectsPage />} />
         <Route path='/projects/new' element={<NewProjectPage />} />
         <Route path='/projects/:slug/overview' element={<ProjectPage />} />

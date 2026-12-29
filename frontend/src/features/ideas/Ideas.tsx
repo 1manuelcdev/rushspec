@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Lightbulb, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
@@ -6,11 +6,12 @@ import { toast } from 'sonner'
 
 import { api } from '@/shared/api/api'
 import { errorMessage, textValue } from '@/shared/lib/record-form'
+import { BackLink } from '@/shared/ui/back-link'
 import { Button } from '@/shared/ui/button'
 import { CollectionEmpty, CollectionList, CollectionRow } from '@/shared/ui/collection'
 import { Field, RecordDates, RecordError, SelectField, TextField } from '@/shared/ui/record-fields'
 
-import { type Idea, ideaStatuses, openIdeaStatuses, useIdea } from './api'
+import { type Idea, ideaStatuses, openIdeaStatuses, useIdea, useIdeas } from './api'
 
 const ideaTextFields = {
   description: 'Descrição',
@@ -23,11 +24,7 @@ export function IdeasPage() {
   const [q, setSearch] = useState('')
   const [status, setStatus] = useState('')
   const [tag, setTag] = useState('')
-  const ideas = useQuery({
-    queryKey: ['ideas', 'list', q, status, tag],
-    queryFn: async () =>
-      (await api.get<Idea[]>('/ideas', { params: { q, status: status || undefined, tag } })).data,
-  })
+  const ideas = useIdeas(q, status, tag)
 
   return (
     <section className='grid gap-5'>
@@ -112,6 +109,9 @@ function IdeaForm({ idea }: { idea?: Idea }) {
   })
   return (
     <section className='grid max-w-2xl gap-5'>
+      <BackLink to={idea ? `/ideas/${idea.id}` : '/ideas'}>
+        {idea ? 'Voltar para a ideia' : 'Voltar para ideias'}
+      </BackLink>
       <h1 className='font-heading text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] md:text-4xl'>
         {idea ? 'Editar ideia' : 'Nova ideia'}
       </h1>
@@ -153,9 +153,6 @@ function IdeaForm({ idea }: { idea?: Idea }) {
           <Button type='submit' disabled={save.isPending}>
             Salvar ideia
           </Button>
-          <Button variant='outline' asChild>
-            <Link to={idea ? `/ideas/${idea.id}` : '/ideas'}>Cancelar</Link>
-          </Button>
         </div>
       </form>
     </section>
@@ -191,9 +188,7 @@ export function IdeaPage({ editing = false }: { editing?: boolean }) {
 
   return (
     <section className='grid max-w-3xl gap-5'>
-      <Link className='text-sm underline' to='/ideas'>
-        Todas as ideias
-      </Link>
+      <BackLink to='/ideas'>Voltar para ideias</BackLink>
       <header className='grid gap-2'>
         <h1 className='font-heading text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] md:text-4xl'>
           {idea.title}
