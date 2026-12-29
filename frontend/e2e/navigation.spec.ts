@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test'
 
-test('redireciona uma sessão anônima para o login', async ({ page }) => {
+test('redirects an anonymous session to login', async ({ page }) => {
   await page.route('**/api/auth/me', (route) => route.fulfill({ status: 401 }))
   await page.goto('/')
   await expect(page).toHaveURL('/login')
   await expect(page.getByRole('heading', { name: 'RushSpec' })).toBeVisible()
 })
 
-test('loga e abre o workspace privado', async ({ page }) => {
+test('signs in and opens the private workspace', async ({ page }) => {
   await page.route('**/api/auth/me', (route) => route.fulfill({ status: 401 }))
   await page.route('**/api/auth/login', (route) =>
     route.fulfill({ json: { email: 'admin@example.com' } }),
@@ -17,17 +17,18 @@ test('loga e abre o workspace privado', async ({ page }) => {
   await page.getByLabel('E-mail').fill('admin@example.com')
   await page.getByLabel('Senha').fill('test-password-long')
   await page.getByRole('button', { name: 'Entrar' }).click()
+  await expect(page).toHaveURL('/projects')
   await expect(page.getByRole('heading', { name: 'Projetos' })).toBeVisible()
   await expect(page.getByText('admin@example.com')).toBeVisible()
 })
 
-test('mostra uma rota desconhecida', async ({ page }) => {
+test('shows a missing page', async ({ page }) => {
   await page.route('**/api/auth/me', (route) => route.fulfill({ status: 401 }))
-  await page.goto('/pagina-inexistente')
+  await page.goto('/missing-page')
   await expect(page.getByRole('heading', { name: 'Página não encontrada' })).toBeVisible()
 })
 
-test('mantém o tema escuro e navega pela sidebar em telas pequenas', async ({ page }) => {
+test('keeps dark mode and navigates through the mobile sidebar', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 320, height: 700 })
   await page.route('**/api/auth/me', (route) =>
@@ -35,7 +36,7 @@ test('mantém o tema escuro e navega pela sidebar em telas pequenas', async ({ p
   )
   await page.route(/\/api\/(projects|ideas)(\?|$)/, (route) => route.fulfill({ json: [] }))
 
-  await page.goto('/projetos')
+  await page.goto('/projects')
   await expect(page.getByRole('heading', { name: 'Projetos' })).toBeVisible()
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark')
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
@@ -54,6 +55,7 @@ test('mantém o tema escuro e navega pela sidebar em telas pequenas', async ({ p
   await trigger.click()
   await drawer.getByRole('link', { name: 'Ideias', exact: true }).click()
   await expect(drawer).toBeHidden()
+  await expect(page).toHaveURL('/ideas')
   await expect(page.getByRole('heading', { name: 'Ideias' })).toBeVisible()
 
   await trigger.click()

@@ -36,7 +36,7 @@ export function IdeasPage() {
           Ideias
         </h1>
         <Button asChild className='min-h-11 px-3'>
-          <Link to='/ideias/nova'>
+          <Link to='/ideas/new'>
             <Plus aria-hidden='true' size={17} />
             Nova ideia
           </Link>
@@ -70,7 +70,7 @@ export function IdeasPage() {
             <CollectionRow
               key={idea.id}
               icon={Lightbulb}
-              to={`/ideias/${idea.id}`}
+              to={`/ideas/${idea.id}`}
               title={idea.title}
               status={ideaStatuses[idea.status]}
             />
@@ -107,7 +107,7 @@ function IdeaForm({ idea }: { idea?: Idea }) {
     onSuccess: async (saved) => {
       await cache.invalidateQueries({ queryKey: ['ideas'] })
       toast.success('Ideia salva.')
-      navigate(`/ideias/${saved.id}`)
+      navigate(`/ideas/${saved.id}`)
     },
   })
   return (
@@ -154,7 +154,7 @@ function IdeaForm({ idea }: { idea?: Idea }) {
             Salvar ideia
           </Button>
           <Button variant='outline' asChild>
-            <Link to={idea ? `/ideias/${idea.id}` : '/ideias'}>Cancelar</Link>
+            <Link to={idea ? `/ideas/${idea.id}` : '/ideas'}>Cancelar</Link>
           </Button>
         </div>
       </form>
@@ -177,7 +177,7 @@ export function IdeaPage({ editing = false }: { editing?: boolean }) {
       cache.removeQueries({ queryKey: ['ideas', 'detail', id] })
       void cache.invalidateQueries({ queryKey: ['ideas', 'list'] })
       toast.success('Ideia excluída.')
-      navigate('/ideias')
+      navigate('/ideas')
     },
   })
   if (result.isPending) return <p role='status'>Carregando ideia…</p>
@@ -191,7 +191,7 @@ export function IdeaPage({ editing = false }: { editing?: boolean }) {
 
   return (
     <section className='grid max-w-3xl gap-5'>
-      <Link className='text-sm underline' to='/ideias'>
+      <Link className='text-sm underline' to='/ideas'>
         Todas as ideias
       </Link>
       <header className='grid gap-2'>
@@ -216,7 +216,7 @@ export function IdeaPage({ editing = false }: { editing?: boolean }) {
         <RecordDates createdAt={idea.created_at} updatedAt={idea.updated_at} />
       </dl>
       {idea.project_slug && (
-        <Link className='underline' to={`/projetos/${idea.project_slug}`}>
+        <Link className='underline' to={`/projects/${idea.project_slug}/overview`}>
           Abrir projeto vinculado
         </Link>
       )}
@@ -226,11 +226,11 @@ export function IdeaPage({ editing = false }: { editing?: boolean }) {
       )}
       <div className='flex flex-wrap gap-2'>
         <Button asChild>
-          <Link to={`/ideias/${id}/editar`}>Editar ideia</Link>
+          <Link to={`/ideas/${id}/edit`}>Editar ideia</Link>
         </Button>
         {!converted && idea.status !== 'archived' && (
           <Button variant='outline' asChild>
-            <Link to={`/ideias/${id}/converter`}>Converter em projeto</Link>
+            <Link to={`/ideas/${id}/convert`}>Converter em projeto</Link>
           </Button>
         )}
         {!converted && (

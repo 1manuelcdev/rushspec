@@ -9,8 +9,8 @@ import { useAuthContext } from '@/app/auth-context'
 import { Button } from '@/shared/ui/button'
 
 const destinations = [
-  { to: '/projetos', label: 'Projetos', icon: FolderKanban },
-  { to: '/ideias', label: 'Ideias', icon: Lightbulb },
+  { to: '/projects', label: 'Projetos', icon: FolderKanban },
+  { to: '/ideas', label: 'Ideias', icon: Lightbulb },
 ]
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
@@ -30,7 +30,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <>
       <div className='flex h-16 shrink-0 items-center px-4'>
-        <Link to='/projetos' onClick={onNavigate} className='inline-flex rounded-md p-1'>
+        <Link to='/projects' onClick={onNavigate} className='inline-flex rounded-md p-1'>
           <Brand />
         </Link>
       </div>
@@ -82,7 +82,7 @@ export default function WorkspaceLayout() {
 
   return (
     <div className='workspace-shell min-h-svh md:grid md:grid-cols-[14rem_minmax(0,1fr)]'>
-      <a href='#conteudo' className='skip-link'>
+      <a href='#content' className='skip-link'>
         Pular para o conteúdo
       </a>
       <aside className='sticky top-0 hidden h-svh flex-col overflow-y-auto border-r bg-sidebar md:flex'>
@@ -140,7 +140,7 @@ export default function WorkspaceLayout() {
             </div>
           </div>
         </header>
-        <main id='conteudo' tabIndex={-1} className='workspace-wrap min-w-0 py-7 md:py-10'>
+        <main id='content' tabIndex={-1} className='workspace-wrap min-w-0 py-7 md:py-10'>
           <Outlet />
         </main>
       </div>

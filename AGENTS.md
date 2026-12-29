@@ -17,4 +17,10 @@
 - Organize o backend por domínio. Versione as mudanças de esquema com Alembic e valide com PostgreSQL as regras que dependem do banco.
 - Mantenha arquivos `.env` locais fora do Git e registre as variáveis necessárias nos exemplos e na documentação.
 
+## Idioma
+
+- Escreva em inglês os segmentos fixos das rotas do frontend e da API, os nomes dos parâmetros e os identificadores do código.
+- Escreva em português do Brasil os comentários no código e os textos apresentados ao usuário, incluindo mensagens de erro exibidas pela interface.
+- Preserve os dados definidos pelo usuário, como nomes e slugs gerados a partir deles.
+
 Registre aqui os padrões de implementação já acordados e reutilizados no projeto. Mantenha decisões de uma fase no plano correspondente.

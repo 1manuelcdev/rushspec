@@ -23,7 +23,7 @@ function LoginPage() {
 
   return (
     <main
-      id='conteudo'
+      id='content'
       className='login-layout flex min-h-svh items-center justify-center px-4 py-12 sm:px-6'
     >
       <form
@@ -86,13 +86,13 @@ function AuthenticatedRoute({ children }: { children: React.ReactNode }) {
 function RootRoute() {
   const { user, loading } = useAuthContext()
   if (loading) return <main className='p-8 text-muted-foreground'>Carregando…</main>
-  return <Navigate to={user ? '/projetos' : '/login'} replace />
+  return <Navigate to={user ? '/projects' : '/login'} replace />
 }
 
 function LoginRoute() {
   const { user, loading } = useAuthContext()
   if (loading) return <main className='p-8 text-muted-foreground'>Carregando…</main>
-  return user ? <Navigate to='/projetos' replace /> : <LoginPage />
+  return user ? <Navigate to='/projects' replace /> : <LoginPage />
 }
 
 function NotFoundPage() {
@@ -120,16 +120,16 @@ export function App() {
           </AuthenticatedRoute>
         }
       >
-        <Route path='/workspace' element={<Navigate to='/projetos' replace />} />
-        <Route path='/projetos' element={<ProjectsPage />} />
-        <Route path='/projetos/novo' element={<NewProjectPage />} />
-        <Route path='/projetos/:slug' element={<ProjectPage />} />
-        <Route path='/projetos/:slug/editar' element={<ProjectPage editing />} />
-        <Route path='/ideias' element={<IdeasPage />} />
-        <Route path='/ideias/nova' element={<NewIdeaPage />} />
-        <Route path='/ideias/:id' element={<IdeaPage />} />
-        <Route path='/ideias/:id/editar' element={<IdeaPage editing />} />
-        <Route path='/ideias/:id/converter' element={<ConvertIdeaPage />} />
+        <Route path='/workspace' element={<Navigate to='/projects' replace />} />
+        <Route path='/projects' element={<ProjectsPage />} />
+        <Route path='/projects/new' element={<NewProjectPage />} />
+        <Route path='/projects/:slug/overview' element={<ProjectPage />} />
+        <Route path='/projects/:slug/edit' element={<ProjectPage editing />} />
+        <Route path='/ideas' element={<IdeasPage />} />
+        <Route path='/ideas/new' element={<NewIdeaPage />} />
+        <Route path='/ideas/:id' element={<IdeaPage />} />
+        <Route path='/ideas/:id/edit' element={<IdeaPage editing />} />
+        <Route path='/ideas/:id/convert' element={<ConvertIdeaPage />} />
       </Route>
       <Route path='*' element={<NotFoundPage />} />
     </Routes>

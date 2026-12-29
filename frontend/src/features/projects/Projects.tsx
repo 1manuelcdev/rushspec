@@ -34,7 +34,7 @@ export function ProjectsPage() {
           Projetos
         </h1>
         <Button asChild className='min-h-11 px-3'>
-          <Link to='/projetos/novo'>
+          <Link to='/projects/new'>
             <Plus aria-hidden='true' size={17} />
             Novo projeto
           </Link>
@@ -75,7 +75,7 @@ export function ProjectsPage() {
             <CollectionRow
               key={project.slug}
               icon={FolderKanban}
-              to={`/projetos/${project.slug}`}
+              to={`/projects/${project.slug}/overview`}
               title={project.name}
               status={projectStatuses[project.status]}
               subtitle={projectTypes[project.type]}
@@ -131,10 +131,14 @@ function ProjectForm({
       await cache.invalidateQueries({ queryKey: ['projects'] })
       if (origin) await cache.invalidateQueries({ queryKey: ['ideas'] })
       toast.success(origin ? 'Ideia convertida em projeto.' : 'Projeto salvo.')
-      navigate(`/projetos/${saved.slug}`)
+      navigate(`/projects/${saved.slug}/overview`)
     },
   })
-  const back = project ? `/projetos/${project.slug}` : origin ? `/ideias/${origin.id}` : '/projetos'
+  const back = project
+    ? `/projects/${project.slug}/overview`
+    : origin
+      ? `/ideas/${origin.id}`
+      : '/projects'
 
   return (
     <section className='grid max-w-2xl gap-5'>
@@ -240,7 +244,7 @@ export function ConvertIdeaPage() {
     return (
       <RecordError>
         Esta ideia não está disponível para conversão.{' '}
-        <Link className='underline' to={`/ideias/${id}`}>
+        <Link className='underline' to={`/ideas/${id}`}>
           Abrir ideia
         </Link>
       </RecordError>
@@ -261,7 +265,7 @@ export function ProjectPage({ editing = false }: { editing?: boolean }) {
       void cache.invalidateQueries({ queryKey: ['projects', 'list'] })
       void cache.invalidateQueries({ queryKey: ['ideas'] })
       toast.success('Projeto excluído.')
-      navigate('/projetos')
+      navigate('/projects')
     },
   })
   if (result.isPending) return <p role='status'>Carregando projeto…</p>
@@ -275,7 +279,7 @@ export function ProjectPage({ editing = false }: { editing?: boolean }) {
   if (editing) return <ProjectForm key={slug} project={project} />
   return (
     <section className='grid max-w-3xl gap-5'>
-      <Link className='text-sm underline' to='/projetos'>
+      <Link className='text-sm underline' to='/projects'>
         Todos os projetos
       </Link>
       <header className='grid gap-2'>
@@ -323,7 +327,7 @@ export function ProjectPage({ editing = false }: { editing?: boolean }) {
           <div>
             <dt className='font-medium'>Origem</dt>
             <dd>
-              <Link className='underline' to={`/ideias/${project.idea_id}`}>
+              <Link className='underline' to={`/ideas/${project.idea_id}`}>
                 Abrir ideia original
               </Link>
             </dd>
@@ -338,7 +342,7 @@ export function ProjectPage({ editing = false }: { editing?: boolean }) {
       )}
       <div className='flex flex-wrap gap-2'>
         <Button asChild>
-          <Link to={`/projetos/${slug}/editar`}>Editar projeto</Link>
+          <Link to={`/projects/${slug}/edit`}>Editar projeto</Link>
         </Button>
         <Button
           variant='destructive'
