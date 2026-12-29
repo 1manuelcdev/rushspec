@@ -128,17 +128,4 @@
   .skip-link:focus {
     transform: translateY(0);
   }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .login-panel {
-      animation: login-enter 200ms ease-out;
-    }
-  }
-}
-
-@keyframes login-enter {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
 }

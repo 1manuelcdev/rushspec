@@ -5,7 +5,7 @@ test('shows the public landing page to an anonymous session', async ({ page }) =
   await page.goto('/')
   await expect(page).toHaveURL('/')
   await expect(page.getByRole('heading', { name: /Da ideia à especificação/ })).toBeVisible()
-  await expect(page.getByRole('link', { name: /Acessar o RushSpec/ })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: /Acessar workspace/ })).toHaveAttribute(
     'href',
     '/login',
   )
