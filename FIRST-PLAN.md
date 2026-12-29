@@ -19,7 +19,7 @@ Cada entrega inclui API, interface e verificação do fluxo correspondente. Os t
 
 | Decisão | Proposta |
 | --- | --- |
-| Sessão e acesso privado | Servir frontend e API sob a mesma origem no deploy. Usar access e refresh tokens em cookies vinculados a sessões revogáveis no servidor, proteger operações de escrita contra CSRF e criar o administrador por um comando local idempotente. O fluxo está no [plano da Fase 01](specs/01-fundacao.md). Configurar o deploy privado antes de disponibilizar a aplicação. |
+| Sessão e acesso privado | Servir frontend e API sob a mesma origem no deploy. Usar access e refresh tokens em cookies vinculados a sessões revogáveis no servidor, proteger operações de escrita contra CSRF e criar o administrador por um comando local idempotente. O fluxo está no [plano da Fase 01](specs/01-fundacao/plano.md). Configurar o deploy privado antes de disponibilizar a aplicação. |
 | Conversão de ideias | Criar o projeto e marcar a ideia como convertida em uma única transação, com unicidade do vínculo no banco. Preencher o formulário de projeto com título e descrição da ideia e permitir ajustes antes de confirmar. |
 | Exclusão e arquivamento | Manter o arquivamento disponível para consulta. Usar exclusão lógica para projetos, ocultando-os das listagens comuns e preservando o vínculo de origem, de modo que excluir um projeto convertido não libere a ideia para nova conversão. Ao excluir um módulo, manter os requisitos no projeto e remover sua associação ao módulo. |
 | Identificadores de requisitos | Manter um contador persistente por projeto e tipo, incrementado em transação, com restrição de unicidade no banco. Usar ao menos três dígitos e manter tipo e identificador fixos após a criação. |

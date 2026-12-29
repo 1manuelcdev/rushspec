@@ -1,6 +1,6 @@
 # Fase 01 — Fundação e autenticação
 
-**Estado:** Aprovada.
+**Estado:** Concluída.
 
 ## Objetivo
 
@@ -28,6 +28,7 @@ Cadastros de ideias e projetos entram na fase 02.
 - O refresh token permite renovar o acesso por até sete dias a partir do login, inclusive após fechar o navegador. A renovação rotaciona o refresh token em uma transação e preserva o prazo original da sessão.
 - Cada navegador tem sua própria sessão. O logout revoga a sessão atual e invalida seus dois tokens.
 - A tela privada inicial exibe o workspace, o e-mail do administrador e a opção **Sair**. Ideias e Projetos entram na navegação na fase 02.
+- O CSRF protege endpoints que mudam estado e usam cookies de autenticação. O navegador envia os cookies automaticamente, inclusive quando um site externo tenta iniciar uma requisição. A aplicação lê o cookie CSRF acessível ao JavaScript e o envia também no cabeçalho `X-CSRF-Token`. A API exige que os dois valores coincidam e valida o hash associado à sessão. Um site externo não pode ler o cookie devido à política de mesma origem. O access e o refresh continuam em cookies `HttpOnly`, indisponíveis ao JavaScript.
 
 ## Critérios de aceite
 
