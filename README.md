@@ -3,6 +3,7 @@
 Aplicação pessoal para transformar ideias em especificações de software. Consulte a [visão do produto](ABOUT.md), a [especificação](SPEC.md) e o [plano do MVP](FIRST-PLAN.md).
 
 Os planos detalhados e o fluxo de aprovação estão em [`specs/`](specs/README.md).
+As convenções de branches, commits e PRs estão no [guia de contribuição](CONTRIBUTING.md).
 
 ## Executar com Docker Compose
 
