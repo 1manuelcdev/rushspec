@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 
 import { useIdea } from '@/features/ideas/api'
+import { ProjectNavigation } from '@/features/projects/ProjectNavigation'
 import { api } from '@/shared/api/api'
 import { errorMessage, textValue } from '@/shared/lib/record-form'
 import { BackLink } from '@/shared/ui/back-link'
@@ -152,6 +153,7 @@ function ProjectForm({
       <h1 className='font-heading text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] md:text-4xl'>
         {project ? 'Editar projeto' : origin ? 'Converter em projeto' : 'Novo projeto'}
       </h1>
+      {project && <ProjectNavigation slug={project.slug} />}
       <form
         className='grid gap-4'
         onSubmit={(event) => {
@@ -290,6 +292,7 @@ export function ProjectPage({ editing = false }: { editing?: boolean }) {
           {projectTypes[project.type]} · {projectStatuses[project.status]}
         </p>
       </header>
+      <ProjectNavigation slug={slug} />
       <dl className='app-card grid gap-4 p-4 [overflow-wrap:anywhere] md:p-6'>
         {Object.entries(projectTextFields).map(([name, label]) => (
           <div key={name}>

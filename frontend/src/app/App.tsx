@@ -12,6 +12,13 @@ import {
   ProjectsPage,
 } from '@/features/projects/Projects'
 import { OverviewPage } from '@/features/overview/OverviewPage'
+import { ModulesPage, NewModulePage, EditModulePage } from '@/features/modules/Modules'
+import {
+  NewRequirementPage,
+  RequirementPage,
+  RequirementsPage,
+  EditRequirementPage,
+} from '@/features/requirements/Requirements'
 import { BackLink } from '@/shared/ui/back-link'
 import { Button } from '@/shared/ui/button'
 import { Field } from '@/shared/ui/record-fields'
@@ -114,6 +121,16 @@ export function App() {
         <Route path='/projects/new' element={<NewProjectPage />} />
         <Route path='/projects/:slug/overview' element={<ProjectPage />} />
         <Route path='/projects/:slug/edit' element={<ProjectPage editing />} />
+        <Route path='/projects/:slug/modules' element={<ModulesPage />} />
+        <Route path='/projects/:slug/modules/new' element={<NewModulePage />} />
+        <Route path='/projects/:slug/modules/:moduleId/edit' element={<EditModulePage />} />
+        <Route path='/projects/:slug/requirements' element={<RequirementsPage />} />
+        <Route path='/projects/:slug/requirements/new' element={<NewRequirementPage />} />
+        <Route path='/projects/:slug/requirements/:requirementId' element={<RequirementPage />} />
+        <Route
+          path='/projects/:slug/requirements/:requirementId/edit'
+          element={<EditRequirementPage />}
+        />
         <Route path='/ideas' element={<IdeasPage />} />
         <Route path='/ideas/new' element={<NewIdeaPage />} />
         <Route path='/ideas/:id' element={<IdeaPage />} />

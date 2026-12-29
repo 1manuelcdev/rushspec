@@ -1,9 +1,10 @@
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from sqlalchemy import or_, select
 
 from app.modules.auth.dependencies import DbSession, ReadUser, WriteUser
+from app.modules.projects.dependencies import find_project, visible_projects
 from app.modules.projects.models import Project
 from app.modules.projects.schemas import (
     ProjectInput,
@@ -15,22 +16,6 @@ from app.modules.projects.schemas import (
 from app.modules.projects.service import create_project, project_values
 
 router = APIRouter(prefix="/projects", tags=["projects"])
-
-
-def visible_projects(user_id: int):
-    return select(Project).where(
-        Project.user_id == user_id, Project.deleted_at.is_(None)
-    )
-
-
-def find_project(
-    db: DbSession, user_id: int, slug: str, *, lock: bool = False
-) -> Project:
-    query = visible_projects(user_id).where(Project.slug == slug)
-    project = db.scalar(query.with_for_update() if lock else query)
-    if project is None:
-        raise HTTPException(404, "Projeto indisponível.")
-    return project
 
 
 @router.get("", response_model=list[ProjectView])

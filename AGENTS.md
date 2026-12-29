@@ -15,6 +15,7 @@
 - Use pnpm em `frontend/` e uv em `backend/`. Versione os respectivos lockfiles com as alterações de dependências.
 - Organize o frontend por funcionalidade, com recursos compartilhados em `frontend/src/shared/`. Use Vitest e Playwright para as verificações pertinentes. A stack do projeto dispensa MSW e PostHog.
 - Organize o backend por domínio. Versione as mudanças de esquema com Alembic e valide com PostgreSQL as regras que dependem do banco.
+- Isole verificações PostgreSQL no schema `rushspec_test`, com `search_path=rushspec_test,public`. Nunca execute a fixture de testes no schema `public`: ela limpa usuários e os registros dependentes antes de cada caso. Em verificações Alembic no schema isolado, defina também `RUSHSPEC_ALEMBIC_VERSION_SCHEMA=rushspec_test` para manter a tabela de versão fora de `public`.
 - Mantenha arquivos `.env` locais fora do Git e registre as variáveis necessárias nos exemplos e na documentação.
 
 ## Interface
