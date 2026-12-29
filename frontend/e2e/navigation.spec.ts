@@ -19,7 +19,9 @@ test('signs in and opens the private workspace', async ({ page }) => {
   await page.getByRole('button', { name: 'Entrar' }).click()
   await expect(page).toHaveURL('/')
   await expect(page.getByRole('heading', { name: 'Visão geral' })).toBeVisible()
+  await page.getByRole('button', { name: 'Abrir menu da conta' }).click()
   await expect(page.getByText('admin@example.com')).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Menu da conta' })).toContainText('Sair')
 })
 
 test('shows a missing page', async ({ page }) => {
@@ -41,7 +43,9 @@ test('keeps dark mode and navigates through the mobile bottom bar', async ({ pag
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark')
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 
-  const mobileNavigation = page.getByRole('navigation', { name: 'Navegação principal' })
+  const mobileNavigation = page
+    .getByRole('navigation', { name: 'Navegação principal' })
+    .filter({ has: page.getByRole('button', { name: 'Abrir mais opções' }) })
   await expect(mobileNavigation).toHaveCSS('position', 'fixed')
   await expect(mobileNavigation).toHaveCSS('bottom', '0px')
   await expect(mobileNavigation.getByRole('link')).toHaveText(['Início', 'Ideias', 'Projetos'])
@@ -72,11 +76,15 @@ test('keeps dark mode and navigates through the mobile bottom bar', async ({ pag
   await page.setViewportSize({ width: 1440, height: 900 })
   await expect(popover).toBeHidden()
   await expect(mobileNavigation).toBeHidden()
-  const navigation = page.getByRole('navigation', { name: 'Workspace' })
+  const navigation = page.getByRole('navigation', { name: 'Navegação principal' })
   await expect(navigation.getByRole('link', { name: 'Ideias', exact: true })).toHaveAttribute(
     'aria-current',
     'page',
   )
+  await page.getByRole('button', { name: 'Abrir menu da conta' }).click()
+  const accountMenu = page.getByRole('dialog', { name: 'Menu da conta' })
+  await expect(accountMenu.getByText('admin@example.com')).toBeVisible()
+  await expect(accountMenu.getByRole('button', { name: 'Sair' })).toBeVisible()
 })
 
 test('shows ideas before projects and returns from an idea form to its record', async ({
