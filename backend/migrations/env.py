@@ -9,7 +9,9 @@ from app.db.base import Base
 from app.db.session import database_url
 from app.modules.auth import models as auth_models  # Registra as tabelas de autenticação.
 from app.modules.ideas import models as idea_models  # Registra as tabelas de ideias.
+from app.modules.modules import models as module_models  # Registra as tabelas de módulos.
 from app.modules.projects import models as project_models  # Registra as tabelas de projetos.
+from app.modules.requirements import models as requirement_models  # Registra as tabelas de requisitos.
 from app.modules.users import models as user_models  # Registra as tabelas de usuários.
 
 config = context.config

@@ -1,6 +1,6 @@
 # Fase 03 — Núcleo da especificação
 
-**Estado:** Em planejamento.
+**Estado:** Concluída.
 
 ## Objetivo
 
