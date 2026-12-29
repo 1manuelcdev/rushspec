@@ -73,7 +73,7 @@ function SummaryCard({
       ) : (
         <div className='grid content-start gap-5'>
           <p className='grid gap-1.5 text-sm text-muted-foreground'>
-            <span className='font-heading text-5xl leading-none font-semibold tracking-tight tabular-nums text-foreground'>
+            <span className='font-heading text-[1.75rem] leading-none font-semibold tracking-tight tabular-nums text-foreground md:text-[2rem]'>
               {total}
             </span>
             {totalLabel}
