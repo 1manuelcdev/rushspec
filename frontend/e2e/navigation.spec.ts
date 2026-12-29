@@ -28,7 +28,7 @@ test('shows a missing page', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Página não encontrada' })).toBeVisible()
 })
 
-test('keeps dark mode and navigates through the mobile sidebar', async ({ page }) => {
+test('keeps dark mode and navigates through the mobile bottom bar', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 320, height: 700 })
   await page.route('**/api/auth/me', (route) =>
@@ -41,26 +41,37 @@ test('keeps dark mode and navigates through the mobile sidebar', async ({ page }
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark')
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 
-  const trigger = page.getByRole('button', { name: 'Abrir navegação' })
-  const drawer = page.getByRole('dialog', { name: 'Navegação do workspace' })
-  await trigger.click()
-  await expect(drawer.getByRole('link', { name: 'Projetos', exact: true })).toHaveAttribute(
+  const mobileNavigation = page.getByRole('navigation', { name: 'Navegação principal' })
+  await expect(mobileNavigation).toHaveCSS('position', 'fixed')
+  await expect(mobileNavigation).toHaveCSS('bottom', '0px')
+  await expect(mobileNavigation.getByRole('link')).toHaveText(['Início', 'Ideias', 'Projetos'])
+  await expect(mobileNavigation.getByRole('link', { name: 'Projetos' })).toHaveAttribute(
     'aria-current',
     'page',
   )
-  await page.keyboard.press('Escape')
-  await expect(drawer).toBeHidden()
-  await expect(trigger).toBeFocused()
+  await expect(page.getByRole('main')).toHaveCSS('padding-bottom', '80px')
 
-  await trigger.click()
-  await drawer.getByRole('link', { name: 'Ideias', exact: true }).click()
-  await expect(drawer).toBeHidden()
+  const more = mobileNavigation.getByRole('button', { name: 'Abrir mais opções' })
+  const popover = page.getByRole('dialog', { name: 'Mais opções' })
+  await more.click()
+  await expect(popover.getByText('admin@example.com')).toBeVisible()
+  await expect(popover.getByRole('button', { name: 'Sair', exact: true })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(popover).toBeHidden()
+  await expect(more).toBeFocused()
+
+  await mobileNavigation.getByRole('link', { name: 'Ideias', exact: true }).click()
   await expect(page).toHaveURL('/ideas')
   await expect(page.getByRole('heading', { name: 'Ideias' })).toBeVisible()
+  await expect(mobileNavigation.getByRole('link', { name: 'Ideias' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
 
-  await trigger.click()
+  await more.click()
   await page.setViewportSize({ width: 1440, height: 900 })
-  await expect(drawer).toBeHidden()
+  await expect(popover).toBeHidden()
+  await expect(mobileNavigation).toBeHidden()
   const navigation = page.getByRole('navigation', { name: 'Workspace' })
   await expect(navigation.getByRole('link', { name: 'Ideias', exact: true })).toHaveAttribute(
     'aria-current',

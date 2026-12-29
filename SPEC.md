@@ -322,7 +322,7 @@ A exportação deverá ser determinística, baseada nos dados cadastrados, sem d
 
 ### Navegação global
 
-Use uma barra lateral no desktop e um menu lateral no celular.
+Use uma barra lateral no desktop e uma barra inferior no celular.
 
 - Dashboard.
 - Ideias.
