@@ -71,6 +71,10 @@ test('organizes ideas and projects with the live API and restores the session', 
   await page.getByRole('link', { name: title }).click()
   await expect(page.getByText('O projeto vinculado foi excluído.')).toBeVisible()
 
-  await page.getByRole('button', { name: 'Sair', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir menu da conta' }).click()
+  await page
+    .getByRole('dialog', { name: 'Menu da conta' })
+    .getByRole('button', { name: 'Sair' })
+    .click()
   await expect(page).toHaveURL('/login')
 })
