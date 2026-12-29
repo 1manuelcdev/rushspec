@@ -17,7 +17,7 @@ test('organizes ideas and projects with the live API and restores the session', 
   await page.getByRole('button', { name: 'Entrar' }).click()
   await expect(page).toHaveURL('/')
   await page
-    .getByRole('navigation', { name: 'Workspace' })
+    .getByRole('navigation', { name: 'Navegação principal' })
     .getByRole('link', { name: 'Projetos', exact: true })
     .click()
 

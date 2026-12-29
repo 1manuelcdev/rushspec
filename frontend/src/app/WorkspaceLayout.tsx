@@ -14,55 +14,6 @@ const destinations = [
   { to: '/projects', label: 'Projetos', icon: FolderKanban },
 ]
 
-function SidebarContent({
-  email,
-  signingOut,
-  onSignOut,
-}: {
-  email?: string
-  signingOut: boolean
-  onSignOut: () => void
-}) {
-  return (
-    <>
-      <div className='flex h-16 shrink-0 items-center px-4'>
-        <Link to='/' className='inline-flex rounded-md p-1'>
-          <Brand compact />
-        </Link>
-      </div>
-      <nav aria-label='Workspace' className='grid content-start gap-1 px-3'>
-        {destinations.map(({ to, label, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={to === '/'}
-
-            className='grid min-h-11 grid-cols-[20px_1fr] items-center gap-3 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:bg-selected aria-[current=page]:text-primary motion-reduce:transition-none'
-          >
-            <Icon aria-hidden='true' size={18} />
-            {label}
-          </NavLink>
-        ))}
-      </nav>
-      <div className='mt-auto grid gap-1 border-t px-3 py-3'>
-        <span className='min-w-0 px-3 pt-1 text-sm text-muted-foreground [overflow-wrap:anywhere]'>
-          {email}
-        </span>
-        <Button
-          type='button'
-          variant='ghost'
-          className='min-h-11 justify-start gap-3 px-3 text-muted-foreground'
-          disabled={signingOut}
-          onClick={onSignOut}
-        >
-          <LogOut aria-hidden='true' size={17} />
-          Sair
-        </Button>
-      </div>
-    </>
-  )
-}
-
 export default function WorkspaceLayout() {
   const { user, signOut } = useAuthContext()
   const [signingOut, setSigningOut] = useState(false)
@@ -77,23 +28,69 @@ export default function WorkspaceLayout() {
     }
   }
 
+  const accountLabel = user?.email ?? 'Conta'
+  const accountInitial = accountLabel.charAt(0).toLocaleUpperCase('pt-BR')
+
   return (
-    <div className='workspace-shell min-h-svh md:grid md:grid-cols-[13.5rem_minmax(0,1fr)]'>
+    <div className='workspace-shell min-h-svh'>
       <a href='#content' className='skip-link'>
         Pular para o conteúdo
       </a>
-      <aside className='sticky top-0 hidden h-svh flex-col overflow-y-auto border-r bg-sidebar md:flex'>
-        <SidebarContent email={user?.email} signingOut={signingOut} onSignOut={leave} />
-      </aside>
-      <div className='min-w-0'>
-        <main
-          id='content'
-          tabIndex={-1}
-          className='workspace-wrap min-w-0 pt-6 pb-[calc(5rem+env(safe-area-inset-bottom))] md:py-10'
-        >
-          <Outlet />
-        </main>
-      </div>
+      <header className='sticky top-0 z-20 hidden bg-background/95 backdrop-blur-md md:block'>
+        <div className='workspace-wrap flex h-[4.5rem] items-center gap-8'>
+          <Link to='/' aria-label='RushSpec, início' className='shrink-0 rounded-md'>
+            <Brand compact />
+          </Link>
+          <nav
+            aria-label='Navegação principal'
+            className='flex h-full min-w-0 flex-1 items-center gap-1'
+          >
+            {destinations.map(({ to, label }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === '/'}
+                className='relative inline-flex h-full items-center px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:scale-x-0 after:bg-primary after:transition-transform aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none'
+              >
+                {label}
+              </NavLink>
+            ))}
+          </nav>
+          <div className='flex shrink-0 items-center gap-2'>
+            <span
+              aria-hidden='true'
+              className='grid size-8 place-items-center rounded-full border border-border bg-card text-xs font-semibold text-secondary'
+            >
+              {accountInitial}
+            </span>
+            <span
+              title={accountLabel}
+              className='hidden max-w-48 truncate text-sm text-muted-foreground lg:block'
+            >
+              {accountLabel}
+            </span>
+            <Button
+              type='button'
+              variant='ghost'
+              size='sm'
+              className='gap-2 text-muted-foreground hover:text-foreground'
+              aria-label='Sair'
+              disabled={signingOut}
+              onClick={leave}
+            >
+              <LogOut aria-hidden='true' size={16} />
+              <span className='hidden xl:inline'>Sair</span>
+            </Button>
+          </div>
+        </div>
+      </header>
+      <main
+        id='content'
+        tabIndex={-1}
+        className='workspace-wrap min-w-0 pt-6 pb-[calc(5rem+env(safe-area-inset-bottom))] md:py-10'
+      >
+        <Outlet />
+      </main>
       <MobileBottomNavigation
         destinations={destinations}
         email={user?.email}
