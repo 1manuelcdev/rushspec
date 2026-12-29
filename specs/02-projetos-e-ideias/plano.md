@@ -38,13 +38,13 @@ O [plano de implementação do MVP](../../FIRST-PLAN.md) coloca o dashboard comp
 - Exigir título. Disponibilizar descrição, problema, solução, público-alvo e tags em texto. As datas de criação e atualização são geradas pelo sistema.
 - Começar como Rascunho. O administrador pode alterar para Em análise, Validada ou Arquivada. Convertida é atribuído pela conversão e permanece visível na ideia vinculada.
 - Buscar por título e descrição e filtrar por status e tag. Usar a mesma ordenação das listas de projetos. Ideias arquivadas ficam disponíveis pelo filtro e podem ser reabertas.
-- Retirar definitivamente uma ideia sem projeto após confirmação. Uma ideia convertida permanece consultável para preservar a origem.
+- Retirar definitivamente uma ideia sem projeto após confirmação. Uma ideia convertida continua preservada enquanto o projeto vinculado está ativo; depois da exclusão lógica do projeto, o administrador pode excluir a ideia com confirmação.
 
 ### Conversão
 
 - Permitir converter ideias em Rascunho, Em análise ou Validada. Uma ideia arquivada pode ser reaberta antes de converter.
 - Criar o projeto e atualizar a ideia para Convertida na mesma transação. Uma referência opcional e única de projeto para ideia no PostgreSQL garante um projeto por ideia, inclusive com pedidos simultâneos. O segundo pedido recebe conflito e a interface indica que a ideia já foi convertida.
-- Ao excluir o projeto gerado, manter a ideia como Convertida e indicar que o projeto foi excluído. O vínculo continua reservando a conversão.
+- Ao excluir o projeto gerado, manter a ideia como Convertida e indicar que o projeto foi excluído. O administrador pode então excluir a ideia; a API remove primeiro a referência do projeto já excluído e mantém o slug do projeto reservado.
 
 ## Ordem de implementação
 
@@ -62,7 +62,7 @@ Organizar os routers do FastAPI por domínio e as telas por funcionalidade. Usar
 - Criar, consultar e editar uma ideia. Busca e filtros retornam os registros esperados nas duas listas, incluindo arquivados quando selecionados.
 - Arquivar e reabrir registros, confirmar a exclusão antes de aplicá-la e verificar a visibilidade e o vínculo de acordo com as regras acima.
 - Abrir o formulário de projeto a partir de uma ideia, editar os valores preenchidos e concluir a conversão. Depois, consultar a ideia original e o projeto vinculado. Cancelar o formulário deixa a ideia intacta.
-- Dois pedidos simultâneos convertem a mesma ideia uma única vez. Uma falha na criação mantém a ideia no status anterior. Excluir o projeto convertido mantém a origem e impede nova conversão.
+- Dois pedidos simultâneos convertem a mesma ideia uma única vez. Uma falha na criação mantém a ideia no status anterior. Excluir um projeto convertido mantém a ideia como origem; a API recusa excluí-la enquanto o projeto estiver ativo. Depois da exclusão lógica do projeto, excluir a ideia remove sua referência no projeto oculto e não libera o slug reservado.
 - Rejeitar acesso anônimo e escritas sem CSRF válido. Com a sessão ainda renovável, reabrir o workspace após expirar o access e repetir uma escrita após refresh com o novo CSRF.
 
 ## Aprovação
