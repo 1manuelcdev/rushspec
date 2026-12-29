@@ -1,6 +1,6 @@
-# RushSpec
-
 ![Banner do RushSpec](.github/assets/rushspec-banner.png)
+
+# RushSpec
 
 Aplicação web privada para organizar ideias e projetos de software e transformar decisões de produto e engenharia em especificações claras. O RushSpec reúne objetivo, escopo, requisitos e documentação em um workspace por projeto, para que o contexto continue fácil de consultar durante a implementação.
 
