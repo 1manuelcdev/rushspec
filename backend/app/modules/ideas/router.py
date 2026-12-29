@@ -80,12 +80,13 @@ def add_idea(payload: IdeaInput, db: DbSession, user: WriteUser):
     return idea_view(idea)
 
 
-def linked_project(db: DbSession, idea: Idea) -> Project | None:
-    return db.scalar(
-        select(Project).where(
-            Project.idea_id == idea.id, Project.user_id == idea.user_id
-        )
+def linked_project(
+    db: DbSession, idea: Idea, *, lock: bool = False
+) -> Project | None:
+    query = select(Project).where(
+        Project.idea_id == idea.id, Project.user_id == idea.user_id
     )
+    return db.scalar(query.with_for_update() if lock else query)
 
 
 @router.get("/{idea_id}", response_model=IdeaView)
@@ -111,9 +112,13 @@ def update_idea(idea_id: int, payload: IdeaUpdate, db: DbSession, user: WriteUse
 def delete_idea(idea_id: int, db: DbSession, user: WriteUser):
     idea = find_idea(db, user.id, idea_id, lock=True)
     if idea.status == CONVERTED:
-        raise HTTPException(
-            409, "A ideia convertida é preservada como origem do projeto."
-        )
+        project = linked_project(db, idea, lock=True)
+        if project is None or project.deleted_at is None:
+            raise HTTPException(
+                409, "Exclua o projeto vinculado antes de excluir esta ideia."
+            )
+        project.idea_id = None
+        db.flush()
     db.delete(idea)
     db.commit()
 

@@ -3,10 +3,12 @@ from threading import Barrier
 
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.modules.ideas import router as ideas_router
 from app.modules.auth.service import password_hasher
+from app.modules.ideas import router as ideas_router
+from app.modules.projects.models import Project
 from app.modules.users.models import User
 from tests.test_auth import csrf_header
 
@@ -148,6 +150,14 @@ def test_conversion_is_unique_and_preserves_source_after_delete(client):
     assert (
         client.post(f"{path}/convert", json=payload, headers=headers).status_code == 409
     )
+    assert client.delete(path, headers=headers).status_code == 204
+    assert client.get(path).status_code == 404
+    with Session(client.app.state.test_engine) as session:
+        deleted_project = session.scalar(
+            select(Project).where(Project.slug == project["slug"])
+        )
+        assert deleted_project is not None
+        assert deleted_project.idea_id is None
 
 
 def test_failed_conversion_rolls_back_project(client, monkeypatch):

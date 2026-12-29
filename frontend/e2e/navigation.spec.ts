@@ -30,6 +30,57 @@ test('shows a missing page', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Página não encontrada' })).toBeVisible()
 })
 
+test('allows deleting a converted idea after its project was deleted', async ({ page }) => {
+  const idea = {
+    id: 4,
+    title: 'Ideia sem projeto ativo',
+    description: '',
+    problem: '',
+    solution: '',
+    audience: '',
+    tags: [],
+    status: 'converted',
+    project_slug: null,
+    project_deleted: true,
+    created_at: '2026-12-01T12:00:00Z',
+    updated_at: '2026-12-01T12:00:00Z',
+  }
+  const activeIdea = {
+    ...idea,
+    id: 5,
+    title: 'Ideia com projeto ativo',
+    project_slug: 'catalog',
+    project_deleted: false,
+  }
+  let removed = false
+  await page.route('**/api/auth/me', (route) =>
+    route.fulfill({ json: { email: 'admin@example.com' } }),
+  )
+  await page.route('**/api/ideas', (route) => route.fulfill({ json: [] }))
+  await page.route('**/api/ideas/4', async (route) => {
+    if (route.request().method() === 'DELETE') {
+      removed = true
+      await route.fulfill({ status: 204 })
+      return
+    }
+    await route.fulfill({ json: idea })
+  })
+  await page.route('**/api/ideas/5', (route) => route.fulfill({ json: activeIdea }))
+
+  await page.goto('/ideas/4')
+  await expect(page.getByText('O projeto vinculado foi excluído.')).toBeVisible()
+  const deleteButton = page.getByRole('button', { name: 'Excluir ideia' })
+  await expect(deleteButton).toBeVisible()
+  page.once('dialog', (dialog) => dialog.accept())
+  await deleteButton.click()
+  await expect(page).toHaveURL('/ideas')
+  expect(removed).toBe(true)
+
+  await page.goto('/ideas/5')
+  await expect(page.getByRole('heading', { name: 'Ideia com projeto ativo' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Excluir ideia' })).toHaveCount(0)
+})
+
 test('keeps dark mode and navigates through the mobile bottom bar', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 320, height: 700 })

@@ -228,7 +228,7 @@ export function IdeaPage({ editing = false }: { editing?: boolean }) {
             <Link to={`/ideas/${id}/convert`}>Converter em projeto</Link>
           </Button>
         )}
-        {!converted && (
+        {(!converted || idea.project_deleted) && (
           <Button
             variant='destructive'
             disabled={remove.isPending}
