@@ -1,7 +1,7 @@
-import { ChevronRight, FolderKanban, House, Lightbulb, LogOut, PanelLeft, X } from 'lucide-react'
+import { FolderKanban, House, Lightbulb, LogOut, PanelLeft, X } from 'lucide-react'
 import { Dialog } from 'radix-ui'
 import { useEffect, useState } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 import { toast } from 'sonner'
 
 import { Brand } from '@/app/Brand'
@@ -70,8 +70,6 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
 export default function WorkspaceLayout() {
   const [open, setOpen] = useState(false)
-  const { pathname } = useLocation()
-  const area = destinations.find(({ to }) => pathname === to || pathname.startsWith(to + '/'))
 
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 48rem)')
@@ -91,56 +89,43 @@ export default function WorkspaceLayout() {
         <SidebarContent />
       </aside>
       <div className='min-w-0'>
-        <header className='flex min-h-14 items-center border-b bg-background'>
-          <div className='workspace-wrap flex min-w-0 items-center gap-3'>
-            <div className='md:hidden'>
-              <Dialog.Root open={open} onOpenChange={setOpen}>
-                <Dialog.Trigger asChild>
+        <div className='workspace-wrap pt-4 md:hidden'>
+          <Dialog.Root open={open} onOpenChange={setOpen}>
+            <Dialog.Trigger asChild>
+              <Button
+                type='button'
+                variant='outline'
+                size='icon'
+                className='size-11'
+                aria-label='Abrir navegação'
+              >
+                <PanelLeft aria-hidden='true' size={20} />
+              </Button>
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className='workspace-scrim fixed inset-0 z-40 bg-black/65' />
+              <Dialog.Content
+                aria-describedby={undefined}
+                className='workspace-drawer fixed inset-y-0 left-0 z-50 flex w-[min(20rem,calc(100%-2rem))] flex-col overflow-y-auto border-r bg-sidebar md:hidden'
+              >
+                <Dialog.Title className='sr-only'>Navegação do workspace</Dialog.Title>
+                <Dialog.Close asChild>
                   <Button
                     type='button'
-                    variant='outline'
+                    variant='ghost'
                     size='icon'
-                    className='size-11'
-                    aria-label='Abrir navegação'
+                    className='absolute top-2.5 right-2 size-11'
+                    aria-label='Fechar navegação'
                   >
-                    <PanelLeft aria-hidden='true' size={20} />
+                    <X aria-hidden='true' size={20} />
                   </Button>
-                </Dialog.Trigger>
-                <Dialog.Portal>
-                  <Dialog.Overlay className='workspace-scrim fixed inset-0 z-40 bg-black/65' />
-                  <Dialog.Content
-                    aria-describedby={undefined}
-                    className='workspace-drawer fixed inset-y-0 left-0 z-50 flex w-[min(20rem,calc(100%-2rem))] flex-col overflow-y-auto border-r bg-sidebar md:hidden'
-                  >
-                    <Dialog.Title className='sr-only'>Navegação do workspace</Dialog.Title>
-                    <Dialog.Close asChild>
-                      <Button
-                        type='button'
-                        variant='ghost'
-                        size='icon'
-                        className='absolute top-2.5 right-2 size-11'
-                        aria-label='Fechar navegação'
-                      >
-                        <X aria-hidden='true' size={20} />
-                      </Button>
-                    </Dialog.Close>
-                    <SidebarContent onNavigate={() => setOpen(false)} />
-                  </Dialog.Content>
-                </Dialog.Portal>
-              </Dialog.Root>
-            </div>
-            <div className='flex min-w-0 items-center gap-2 text-sm'>
-              <span className='text-muted-foreground'>Workspace</span>
-              {area && (
-                <>
-                  <ChevronRight aria-hidden='true' size={14} className='text-muted-foreground' />
-                  <span className='font-medium'>{area.label}</span>
-                </>
-              )}
-            </div>
-          </div>
-        </header>
-        <main id='content' tabIndex={-1} className='workspace-wrap min-w-0 py-7 md:py-10'>
+                </Dialog.Close>
+                <SidebarContent onNavigate={() => setOpen(false)} />
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
+        </div>
+        <main id='content' tabIndex={-1} className='workspace-wrap min-w-0 pt-4 pb-7 md:py-10'>
           <Outlet />
         </main>
       </div>
