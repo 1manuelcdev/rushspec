@@ -37,7 +37,7 @@ function SidebarContent({
             to={to}
             end={to === '/'}
 
-            className='grid min-h-11 grid-cols-[20px_1fr] items-center gap-3 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:bg-selected aria-[current=page]:text-foreground motion-reduce:transition-none'
+            className='grid min-h-11 grid-cols-[20px_1fr] items-center gap-3 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:bg-selected aria-[current=page]:text-primary motion-reduce:transition-none'
           >
             <Icon aria-hidden='true' size={18} />
             {label}

@@ -38,7 +38,7 @@ export function CollectionRow({
         <ChevronRight
           aria-hidden='true'
           size={16}
-          className='text-muted-foreground transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0'
+          className='text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary motion-reduce:transition-none motion-reduce:group-hover:translate-x-0'
         />
       </Link>
     </li>

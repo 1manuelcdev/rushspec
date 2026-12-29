@@ -34,17 +34,23 @@ function SummaryCard({
 }: SummaryCardProps) {
   return (
     <section
-      className={`grid min-w-0 content-start gap-5 rounded-xl border p-5 sm:p-6 ${featured ? 'bg-muted' : 'bg-card'}`}
+      className={`grid min-w-0 content-start gap-5 rounded-xl border p-5 sm:p-6 ${featured ? 'border-primary-border bg-selected' : 'bg-card'}`}
       aria-label={title}
     >
       <header className='flex min-w-0 items-center justify-between gap-2'>
         <h2 className='flex items-center gap-2.5 font-heading text-base font-semibold'>
-          <span className='grid size-8 place-items-center rounded-md border bg-background text-muted-foreground'>
+          <span
+            className={`grid size-8 place-items-center rounded-md border bg-background ${featured ? 'border-primary-border text-primary' : 'text-muted-foreground'}`}
+          >
             <Icon aria-hidden='true' size={16} />
           </span>
           {title}
         </h2>
-        <Button asChild variant='ghost' className='-mr-2 min-h-11 px-2 text-muted-foreground'>
+        <Button
+          asChild
+          variant='ghost'
+          className='-mr-2 min-h-11 px-2 text-muted-foreground hover:text-primary'
+        >
           <Link to={to} aria-label={`Ver ${title.toLowerCase()}`}>
             <ArrowUpRight aria-hidden='true' size={17} />
           </Link>

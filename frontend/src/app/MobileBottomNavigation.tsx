@@ -6,7 +6,7 @@ import { NavLink, useLocation } from 'react-router'
 import { Button } from '@/shared/ui/button'
 
 const itemClass =
-  'flex min-h-15 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-md px-1 py-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-offset-[-3px] aria-[current=page]:text-foreground data-[state=open]:text-foreground motion-reduce:transition-none'
+  'group flex min-h-15 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-md px-1 py-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-offset-[-3px] aria-[current=page]:text-primary data-[state=open]:text-primary motion-reduce:transition-none'
 
 export function MobileBottomNavigation({
   destinations,
@@ -53,13 +53,17 @@ export function MobileBottomNavigation({
               className={itemClass}
               onClick={() => setOpenFor(null)}
             >
-              <Icon aria-hidden='true' size={20} />
+              <span className='grid h-7 w-11 place-items-center rounded-full group-aria-[current=page]:bg-selected'>
+                <Icon aria-hidden='true' size={20} />
+              </span>
               <span className='max-w-full truncate leading-4'>{to === '/' ? 'Início' : label}</span>
             </NavLink>
           ))}
           <Popover.Root open={open} onOpenChange={(nextOpen) => setOpenFor(nextOpen ? key : null)}>
             <Popover.Trigger type='button' aria-label='Abrir mais opções' className={itemClass}>
-              <Ellipsis aria-hidden='true' size={20} />
+              <span className='grid h-7 w-11 place-items-center rounded-full group-data-[state=open]:bg-selected'>
+                <Ellipsis aria-hidden='true' size={20} />
+              </span>
               <span className='leading-4'>Mais</span>
             </Popover.Trigger>
             <Popover.Portal>

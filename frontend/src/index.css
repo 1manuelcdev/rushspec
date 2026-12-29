@@ -21,6 +21,7 @@
   --color-popover-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-border: var(--primary-border);
   --color-secondary: var(--muted);
   --color-secondary-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -49,8 +50,9 @@
   --input: #5e5e5e;
   --primary: #ff7538;
   --primary-foreground: #111111;
-  --selected: #242424;
-  --ring: #ededed;
+  --primary-border: color-mix(in srgb, var(--primary) 35%, var(--border));
+  --selected: color-mix(in srgb, var(--primary) 12%, var(--card));
+  --ring: var(--primary);
   --destructive: #fca5a5;
 }
 
