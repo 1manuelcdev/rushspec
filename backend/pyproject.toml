@@ -3,8 +3,11 @@ name = "rushspec-backend"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi",
+    "alembic>=1.20.1",
+    "fastapi[standard]",
+    "psycopg[binary]>=3.3.11",
     "pydantic>=2.14.4",
+    "sqlalchemy>=2,<3",
     "uvicorn",
 ]
 
