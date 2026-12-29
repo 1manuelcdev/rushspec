@@ -12,7 +12,7 @@ O [plano do MVP](../FIRST-PLAN.md) define a sequência de entregas. A [especific
 | Fase | Entrega | Estado |
 | --- | --- | --- |
 | 01 | [Fundação e autenticação](01-fundacao/plano.md) · [resultado](01-fundacao/resultado.md) | Concluída |
-| 02 | Projetos e ideias | A planejar |
+| 02 | [Projetos e ideias](02-projetos-e-ideias/plano.md) | Aprovada |
 | 03 | Módulos, requisitos e critérios de aceitação | A planejar |
 | 04 | Documentação | A planejar |
 | 05 | Exportação | A planejar |
