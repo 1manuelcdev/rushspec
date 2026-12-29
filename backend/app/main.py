@@ -1,33 +1,22 @@
-from typing import Annotated, Literal
+from fastapi import FastAPI
 
-from fastapi import Depends, FastAPI, HTTPException, status
-from pydantic import BaseModel
-from sqlalchemy import text
-from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import Session
-
-from app.db.session import get_session
-
-app = FastAPI(title="RushSpec")
+from app.modules.auth.router import router as auth_router
+from app.modules.health.router import router as health_router
+from app.modules.ideas.router import router as ideas_router
+from app.modules.modules.router import router as modules_router
+from app.modules.projects.router import router as projects_router
+from app.modules.requirements.router import router as requirements_router
 
 
-class HealthResponse(BaseModel):
-    status: Literal["ok"]
+def create_app() -> FastAPI:
+    application = FastAPI(title="RushSpec")
+    application.include_router(auth_router, prefix="/api")
+    application.include_router(health_router, prefix="/api")
+    application.include_router(ideas_router, prefix="/api")
+    application.include_router(projects_router, prefix="/api")
+    application.include_router(modules_router, prefix="/api")
+    application.include_router(requirements_router, prefix="/api")
+    return application
 
 
-@app.get("/api/health")
-def health() -> HealthResponse:
-    return HealthResponse(status="ok")
-
-
-@app.get("/api/ready")
-def ready(session: Annotated[Session, Depends(get_session)]) -> HealthResponse:
-    try:
-        session.execute(text("SELECT 1"))
-    except SQLAlchemyError as error:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Banco de dados indisponível.",
-        ) from error
-
-    return HealthResponse(status="ok")
+app = create_app()

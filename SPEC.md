@@ -87,7 +87,7 @@ Funcionalidades:
 
 Não haverá cadastro público de usuários.
 
-O acesso usa access e refresh tokens vinculados a sessões revogáveis no servidor. Os prazos, a rotação e o provisionamento do administrador estão no [plano da Fase 01](specs/01-fundacao.md).
+O acesso usa access e refresh tokens vinculados a sessões revogáveis no servidor. Os prazos, a rotação e o provisionamento do administrador estão no [plano da Fase 01](specs/01-fundacao/plano.md).
 
 ### 5.2. Dashboard
 
@@ -322,10 +322,11 @@ A exportação deverá ser determinística, baseada nos dados cadastrados, sem d
 
 ### Navegação global
 
+Use uma barra lateral no desktop e uma barra inferior no celular.
+
 - Dashboard.
 - Ideias.
 - Projetos.
-- Configurações.
 
 ### Navegação contextual do projeto
 
@@ -393,7 +394,7 @@ A associação entre Requirement e Module será opcional, permitindo requisitos 
 ### Usabilidade
 
 - Interface responsiva.
-- Tema claro e escuro.
+- Tema escuro.
 - Feedback visual para operações.
 - Estados de carregamento, erro e conteúdo vazio.
 - Navegação consistente.
