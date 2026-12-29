@@ -24,6 +24,8 @@ Acesse o [frontend](http://localhost:5173) e a [documentação da API](http://lo
 
 O backend aplica as migrações do Alembic na inicialização. Para consultar a revisão atual, execute `docker compose exec backend alembic current`. O banco fica no volume `postgres_data` e continua disponível após `docker compose down`.
 
+Após a primeira subida, crie o administrador com `docker compose exec backend python -m app.cli.admin create`. O comando pede e-mail e senha duas vezes sem exibi-los e não altera uma conta existente. Para redefinir a senha e encerrar todas as sessões, use `docker compose exec backend python -m app.cli.admin reset-password`.
+
 As portas padrão são 5173 para o frontend, 8000 para o backend e 55432 para o PostgreSQL. É possível alterá-las em `.env` com `FRONTEND_PORT`, `BACKEND_PORT` e `POSTGRES_PORT`.
 
 ## Executar frontend e backend fora dos contêineres
@@ -36,6 +38,7 @@ Em um terminal, inicie a API com Python 3.12 ou superior e uv.
 cd backend
 uv sync --locked
 uv run --locked --env-file .env alembic upgrade head
+uv run --locked --env-file .env python -m app.cli.admin create
 uv run --locked --env-file .env uvicorn app.main:app --reload
 ```
 

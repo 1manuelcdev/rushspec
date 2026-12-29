@@ -27,12 +27,17 @@ def upgrade() -> None:
             "user_id", sa.Integer(), sa.ForeignKey("users.id", ondelete="CASCADE"),
             nullable=False,
         ),
-        sa.Column("token_hash", sa.String(64), nullable=False, unique=True),
+        sa.Column(
+            "refresh_token_hash", sa.String(64), nullable=False, unique=True
+        ),
+        sa.Column("access_token_hash", sa.String(64), nullable=False, unique=True),
+        sa.Column("csrf_token_hash", sa.String(64), nullable=False, unique=True),
         sa.Column(
             "created_at", sa.DateTime(timezone=True),
             server_default=sa.func.now(), nullable=False,
         ),
         sa.Column("expires_at", sa.DateTime(timezone=True), nullable=False),
+        sa.Column("access_expires_at", sa.DateTime(timezone=True), nullable=False),
     )
     op.create_index("ix_auth_sessions_user_id", "auth_sessions", ["user_id"])
 

@@ -87,7 +87,7 @@ Funcionalidades:
 
 Não haverá cadastro público de usuários.
 
-O acesso usa access e refresh tokens vinculados a sessões revogáveis no servidor. Os prazos, a rotação e o provisionamento do administrador estão no [plano da Fase 01](specs/01-fundacao.md).
+O acesso usa access e refresh tokens vinculados a sessões revogáveis no servidor. Os prazos, a rotação e o provisionamento do administrador estão no [plano da Fase 01](specs/01-fundacao/plano.md).
 
 ### 5.2. Dashboard
 
